@@ -14,19 +14,21 @@ public class Model
 	/*║       Attribut         ║*/
 	/*╚════════════════════════╝*/
 
-	private List<Enemie>    lstEnemies;
+	private final GameController ctrl;
+
+	private List<Enemie>     lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
 
 	/*╔════════════════════════╗*/
 	/*║     Controlleur        ║*/
 	/*╚════════════════════════╝*/
-	public Model(  )
+	public Model( GameController ctrl )
 	{
-//		this.ctrl = ctrl;
+		this.ctrl = ctrl;
 
-		this.spaceship      = new Spaceship( 0 , 100, 300 );
-		this.lstEnemies     = new ArrayList<Enemie>();
+		this.spaceship = new Spaceship( 0, 100, 300 );
+		this.lstEnemies = new ArrayList<Enemie>();
 		this.lstProjectiles = new ArrayList<Projectile>();
 	}
 

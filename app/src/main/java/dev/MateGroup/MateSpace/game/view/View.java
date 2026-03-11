@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 
 import dev.MateGroup.MateSpace.game.model.Model;
-import dev.MateGroup.MateSpace.game.model.entity.Enemies;
+import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 
 public class View extends android.view.View
@@ -43,14 +43,14 @@ public class View extends android.view.View
 		// --- Projectiles (rectangles jaunes) ---
 		paint.setColor(Color.YELLOW);
 		paint.setStyle(Paint.Style.FILL);
-		for ( Projectile p : model.getProjectiles() )
+		for ( Projectile p : model.getLstProjectiles() )
 		{
 			canvas.drawRect(p.getPosX() - 5, p.getPosY() - 20, p.getPosX() + 5, p.getPosY(), paint);
 		}
 
 		// --- Ennemis (losanges rouges) ---
 		paint.setColor(Color.RED);
-		for ( Enemies e : model.getEnemies() )
+		for ( Enemie e : model.getLstEnemies() )
 		{
 			float ex      = e.getPosX();
 			float ey      = e.getPosY();

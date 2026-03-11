@@ -9,13 +9,13 @@ public class Spaceship
 	private int pv;
 
 	// Positon
-	private int posX;
-	private int posY;
+	private float posX;
+	private float posY;
 
 	/*---------------------------*/
 	/* Constructeurs             */
 	/*---------------------------*/
-	public Spaceship(int pv, int posY, int posX)
+	public Spaceship(int pv, float posY, float posX)
 	{
 		this.pv   = pv;
 		this.posY = posY;
@@ -31,12 +31,12 @@ public class Spaceship
 	/*---------------------------*/
 	/* Accesseurs/Modificateurs  */
 	/*---------------------------*/
-	public int getPv  () { return this.pv  ; }
-	public int getPosY() { return this.posY; }
-	public int getPosX() { return this.posX; }
+	public int   getPv  () { return this.pv  ; }
+	public float getPosY() { return this.posY; }
+	public float getPosX() { return this.posX; }
 
-	public void setPv  (int pv  ) { this.pv   = pv  ; }
-	public void setPosX(int posX) { this.posX = posX; }
-	public void setPosY(int posY) { this.posY = posY; }
+	public void setPv   (int pv    ) { this.pv   = pv  ; }
+	public void setPosX(float posX) { this.posX = posX; }
+	public void setPosY(float posY) { this.posY = posY; }
 
 }

@@ -8,13 +8,13 @@ public class Enemie
 	private int pv;
 
 	// Positon
-	private int posX;
-	private int posY;
+	private float posX;
+	private float posY;
 
 	/*---------------------------*/
 	/* Constructeurs             */
 	/*---------------------------*/
-	public Enemie(int pv, int posY, int posX)
+	public Enemie(int pv, float posY, float posX)
 	{
 		this.pv   = pv;
 		this.posY = posY;
@@ -31,10 +31,10 @@ public class Enemie
 	/* Accesseurs/Modificateurs  */
 	/*---------------------------*/
 	public int getPv  () { return this.pv  ; }
-	public int getPosY() { return this.posY; }
-	public int getPosX() { return this.posX; }
+	public float getPosY() { return this.posY; }
+	public float getPosX() { return this.posX; }
 
 	public void setPv  (int pv  ) { this.pv   = pv  ; }
-	public void setPosX(int posX) { this.posX = posX; }
-	public void setPosY(int posY) { this.posY = posY; }
+	public void setPosX(float posX) { this.posX = posX; }
+	public void setPosY(float posY) { this.posY = posY; }
 }

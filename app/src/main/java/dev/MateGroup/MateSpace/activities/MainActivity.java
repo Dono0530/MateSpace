@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity
 		float h = metrics.heightPixels;
 
 		// Crée le modèle et la vue
-		Model model    = new Model(w, h);
+		Model model    = new Model();
 		View  gameView = new View(this, model);
 
 		// Selon le cours : setContentView avec notre propre View

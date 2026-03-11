@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 
+import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.model.Model;
 import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
@@ -16,15 +17,15 @@ public class View extends android.view.View
 	/*         Attributs         */
 	/*---------------------------*/
 	private Paint paint;
-	private Model model;
+	private GameController ctlr;
 
 	/*---------------------------*/
 	/*       Constructeur        */
 	/*---------------------------*/
-	public View( Context context, Model model )
+	public View( Context context, GameController ctlr )
 	{
 		super(context);
-		this.model = model;
+		this.ctlr = ctlr;
 		this.paint = new Paint();
 		paint.setAntiAlias(true);
 	}
@@ -36,21 +37,27 @@ public class View extends android.view.View
 	protected void onDraw( Canvas canvas )
 	{
 		super.onDraw(canvas);
-
-		// --- Fond : espace noir ---
 		canvas.drawColor(Color.BLACK);
 
-		// --- Projectiles (rectangles jaunes) ---
+		this.drawProfetiles ( canvas );
+		this.drawEnnemies   ( canvas );
+		this.drawSpaceship  ( canvas );
+	}
+
+	private void drawProfetiles( Canvas canvas )
+	{
 		paint.setColor(Color.YELLOW);
 		paint.setStyle(Paint.Style.FILL);
-		for ( Projectile p : model.getLstProjectiles() )
+		for ( Projectile p : ctlr.getLstProjectiles() )
 		{
 			canvas.drawRect(p.getPosX() - 5, p.getPosY() - 20, p.getPosX() + 5, p.getPosY(), paint);
 		}
+	}
 
-		// --- Ennemis (losanges rouges) ---
+	private void drawEnnemies( Canvas canvas )
+	{
 		paint.setColor(Color.RED);
-		for ( Enemie e : model.getLstEnemies() )
+		for ( Enemie e : ctlr.getLstEnemies() )
 		{
 			float ex      = e.getPosX();
 			float ey      = e.getPosY();
@@ -63,11 +70,13 @@ public class View extends android.view.View
 			diamond.close();
 			canvas.drawPath(diamond, paint);
 		}
+	}
 
-		// --- Vaisseau joueur (triangle cyan) ---
+	private void drawSpaceship( Canvas canvas )
+	{
 		paint.setColor(Color.CYAN);
-		float sx   = model.getSpaceship().getPosX();
-		float sy   = model.getSpaceship().getPosY();
+		float sx   = ctlr.getSpaceship().getPosX();
+		float sy   = ctlr.getSpaceship().getPosY();
 		float size = 60f;
 		Path  ship = new Path();
 		ship.moveTo(sx, sy - size);                // pointe haute
@@ -80,5 +89,4 @@ public class View extends android.view.View
 		paint.setColor(Color.parseColor("#FF6600"));
 		canvas.drawCircle(sx, sy + size, 12f, paint);
 	}
-
 }

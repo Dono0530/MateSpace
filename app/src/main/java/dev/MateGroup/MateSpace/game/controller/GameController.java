@@ -24,9 +24,8 @@ public class GameController
 		this.h = h;
 
 
-		this.model = new Model( this  );
-		this.view  = new View( context , this.model );
-
+		this.model = new Model( );
+		this.view  = new View( context , this );
 	}
 
 	/*╔════════════════════════╗*/
@@ -37,29 +36,9 @@ public class GameController
 		return h;
 	}
 
-	public void setH( float h )
-	{
-		this.h = h;
-	}
-
-	public Model getModel()
-	{
-		return model;
-	}
-
-	public void setModel( Model model )
-	{
-		this.model = model;
-	}
-
 	public View getView()
 	{
 		return view;
-	}
-
-	public void setView( View view )
-	{
-		this.view = view;
 	}
 
 	public float getW()
@@ -67,8 +46,4 @@ public class GameController
 		return w;
 	}
 
-	public void setW( float w )
-	{
-		this.w = w;
-	}
 }

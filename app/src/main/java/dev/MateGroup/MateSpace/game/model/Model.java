@@ -1,6 +1,5 @@
 package dev.MateGroup.MateSpace.game.model;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
@@ -11,22 +10,17 @@ import java.util.List;
 public class Model
 {
 	/*╔════════════════════════╗*/
-	/*║       Attribut         ║*/
+	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
-
-	private final GameController ctrl;
-
 	private List<Enemie>     lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
 
 	/*╔════════════════════════╗*/
-	/*║     Controlleur        ║*/
+	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public Model( GameController ctrl )
+	public Model( )
 	{
-		this.ctrl = ctrl;
-
 		this.spaceship = new Spaceship( 0, 100, 300 );
 		this.lstEnemies = new ArrayList<Enemie>();
 		this.lstProjectiles = new ArrayList<Projectile>();

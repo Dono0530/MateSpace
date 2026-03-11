@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity
 		float h = metrics.heightPixels;
 
 
-		GameController gameController = new GameController(this, w, h);
+		GameController gameController = new GameController(this);
 		setContentView(gameController.getView());
 	}
 

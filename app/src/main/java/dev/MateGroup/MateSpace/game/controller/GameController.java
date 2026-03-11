@@ -2,7 +2,12 @@ package dev.MateGroup.MateSpace.game.controller;
 
 import android.content.Context;
 import dev.MateGroup.MateSpace.game.model.Model;
+import dev.MateGroup.MateSpace.game.model.entity.Enemie;
+import dev.MateGroup.MateSpace.game.model.entity.Projectile;
+import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
 import dev.MateGroup.MateSpace.game.view.View;
+
+import java.util.List;
 
 public class GameController
 {
@@ -12,17 +17,11 @@ public class GameController
 	private View  view;
 	private Model model;
 
-	private float w;
-	private float h;
-
 	/*╔════════════════════════╗*/
 	/*║     Controlleur        ║*/
 	/*╚════════════════════════╝*/
-	public GameController( Context context,float w, float h )
+	public GameController( Context context )
 	{
-		this.w = w;
-		this.h = h;
-
 
 		this.model = new Model( );
 		this.view  = new View( context , this );
@@ -31,19 +30,25 @@ public class GameController
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
-	public float getH()
-	{
-		return h;
-	}
-
 	public View getView()
 	{
 		return view;
 	}
 
-	public float getW()
+	public List<Enemie> getLstEnemies()
 	{
-		return w;
+		return this.model.getLstEnemies();
 	}
+
+	public List<Projectile> getLstProjectiles()
+	{
+		return this.model.getLstProjectiles();
+	}
+
+	public Spaceship getSpaceship()
+	{
+		return this.model.getSpaceship();
+	}
+
 
 }

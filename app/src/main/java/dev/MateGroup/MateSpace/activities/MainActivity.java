@@ -6,6 +6,7 @@ import android.util.DisplayMetrics;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.model.Model;
 import dev.MateGroup.MateSpace.game.view.View;
 
@@ -18,18 +19,14 @@ public class MainActivity extends AppCompatActivity
 		super.onCreate(savedInstanceState);
 		EdgeToEdge.enable(this);
 
-		// Récupère la taille de l'écran
 		DisplayMetrics metrics = new DisplayMetrics();
 		getWindowManager().getDefaultDisplay().getMetrics(metrics);
 		float w = metrics.widthPixels;
 		float h = metrics.heightPixels;
 
-		// Crée le modèle et la vue
-		Model model    = new Model();
-		View  gameView = new View(this, model);
 
-		// Selon le cours : setContentView avec notre propre View
-		setContentView(gameView);
+		GameController gameController = new GameController(this, w, h);
+		setContentView(gameController.getView());
 	}
 
 }

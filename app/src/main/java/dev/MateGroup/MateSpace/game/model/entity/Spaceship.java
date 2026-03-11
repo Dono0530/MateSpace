@@ -39,4 +39,9 @@ public class Spaceship
 	public void setPosX(float posX) { this.posX = posX; }
 	public void setPosY(float posY) { this.posY = posY; }
 
+
+	public boolean possede(float x, float y)
+	{
+		return true;
+	}
 }

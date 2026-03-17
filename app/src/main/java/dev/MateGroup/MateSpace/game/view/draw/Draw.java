@@ -22,11 +22,11 @@ public class Draw
 
 	public void drawProjectiles( Canvas canvas )
 	{
-		paint.setColor(Color.YELLOW);
+		paint.setColor(Color.RED);
 		paint.setStyle(Paint.Style.FILL);
 		for ( Projectile p : this.ctrl.getLstProjectiles () )
 		{
-			canvas.drawRect(p.getPosX() - 5, p.getPosY() - 20, p.getPosX() + 5, p.getPosY(), paint);
+			canvas.drawRect(p.getPosX() - 5, p.getPosY() - 20, p.getPosX() + 5, p.getPosY() + 5, paint);
 		}
 	}
 

@@ -4,7 +4,7 @@ import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
 
-import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.List;
 
 public class Model
@@ -15,6 +15,8 @@ public class Model
 	private List<Enemie>     lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
+	private int              screenWidth  = 1080;
+	private int              screenHeight = 1920;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
@@ -23,18 +25,31 @@ public class Model
 	{
 		this.spaceship = new Spaceship( 0, 100, 300 );
 
-		this.lstEnemies = new ArrayList<Enemie>();
-		this.lstProjectiles = new ArrayList<Projectile>();
+		this.lstEnemies = new CopyOnWriteArrayList<>();
+		this.lstProjectiles = new CopyOnWriteArrayList<>();
 	}
 
 	/*╔════════════════════════╗*/
 	/*║       Méthodes         ║*/
 	/*╚════════════════════════╝*/
+	public void maj()
+	{
+		for( Projectile p : this.lstProjectiles )
+		{
+			p.setPosY( p.getPosY() - 30 );
+		}
+		this.lstProjectiles.removeIf(p -> p.getPosY() < 0);
+	}
+
+	public void createProjectile()
+	{
+		this.lstProjectiles.add( new Projectile( this.spaceship.getPosX(), this.spaceship.getPosY() - 60 ) );
+	}
+
 	public void newEnemies()
 	{
 		this.lstEnemies.add( new Enemie() );
 	}
-
 	public void newProjectile()
 	{
 		this.lstProjectiles.add( new Projectile() );
@@ -46,37 +61,15 @@ public class Model
 		//this.spaceship.setPosY(y);
 	}
 
-
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
-	public List<Enemie> getLstEnemies()
-	{
-		return lstEnemies;
-	}
+	public List<Enemie>     getLstEnemies    () { return this.lstEnemies;     }
+	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
+	public Spaceship        getSpaceship     () { return this.spaceship;      }
 
-	public void setLstEnemies( List<Enemie> lstEnemies )
-	{
-		this.lstEnemies = lstEnemies;
-	}
-
-	public List<Projectile> getLstProjectiles()
-	{
-		return lstProjectiles;
-	}
-
-	public void setLstProjectiles( List<Projectile> lstProjectiles )
-	{
-		this.lstProjectiles = lstProjectiles;
-	}
-
-	public Spaceship getSpaceship()
-	{
-		return spaceship;
-	}
-
-	public void setSpaceship( Spaceship spaceship )
-	{
-		this.spaceship = spaceship;
-	}
+	public void setLstProjectiles( List<Projectile> lstProjectiles ) { this.lstProjectiles = lstProjectiles; }
+	public void setLstEnemies    ( List<Enemie>     lstEnemies     ) { this.lstEnemies     = lstEnemies;     }
+	public void setSpaceship     ( Spaceship        spaceship      ) { this.spaceship      = spaceship;   	 }
+	public void setScreenDimensions(int width, int height) { this.screenWidth = width; this.screenHeight = height; }
 }

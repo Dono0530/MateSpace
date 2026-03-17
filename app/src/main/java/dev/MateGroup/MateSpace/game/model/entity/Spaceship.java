@@ -31,13 +31,13 @@ public class Spaceship
 	/*---------------------------*/
 	/* Accesseurs/Modificateurs  */
 	/*---------------------------*/
-	public int   getPv  () { return this.pv  ; }
-	public float getPosY() { return this.posY; }
-	public float getPosX() { return this.posX; }
+	public synchronized int   getPv  () { return this.pv  ; }
+	public synchronized float getPosY() { return this.posY; }
+	public synchronized float getPosX() { return this.posX; }
 
-	public void setPv   (int pv    ) { this.pv   = pv  ; }
-	public void setPosX(float posX) { this.posX = posX; }
-	public void setPosY(float posY) { this.posY = posY; }
+	public synchronized void setPv   (int pv    ) { this.pv   = pv  ; }
+	public synchronized void setPosX(float posX) { this.posX = posX; }
+	public synchronized void setPosY(float posY) { this.posY = posY; }
 
 
 	public boolean possede(float x, float y)

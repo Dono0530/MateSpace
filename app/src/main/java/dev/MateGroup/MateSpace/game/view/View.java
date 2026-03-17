@@ -37,6 +37,7 @@ public class View extends android.view.View
 	{
 		super.onSizeChanged(width, height, oldw, oldh);
 
+		this.ctlr.setScreenDimensions(width, height);
 		this.ctlr.getSpaceship().setPosX(width / 2f);
 		this.ctlr.getSpaceship().setPosY(height - 375f);
 	}

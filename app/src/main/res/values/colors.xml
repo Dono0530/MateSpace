@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Couleurs de base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Thème spatial -->
+    <color name="MainBackground">#0B1929</color>      <!-- Bleu très foncé (espace profond) -->
+    <color name="AppName">#00D4FF</color>              <!-- Cyan/Bleu lumineux (style sci-fi) -->
+    <color name="btnText">#FFFFFF</color>              <!-- Texte blanc -->
+
+    <!-- Couleurs supplémentaires pour un effet spatial -->
+    <color name="CardBackground">#1A2B4A</color>       <!-- Bleu foncé pour les cartes -->
+    <color name="BorderColor">#00D4FF</color>          <!-- Bordure cyan lumineuse -->
+    <color name="AccentColor">#FF006E</color>          <!-- Rose/Magenta (contraste) -->
+    <color name="ButtonBackground">#1F3A5F</color>     <!-- Bleu foncé pour les boutons -->
+    <color name="ButtonHover">#2A5AA0</color>          <!-- Bleu plus clair au survol -->
+    <color name="TextHover">#00D4FF</color>            <!-- Texte cyan au clic -->
 </resources>

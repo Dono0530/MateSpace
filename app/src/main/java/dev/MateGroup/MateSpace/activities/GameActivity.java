@@ -17,4 +17,11 @@ public class GameActivity extends AppCompatActivity
 		super.onCreate      ( savedInstanceState            );
 		super.setContentView( this.gameController.getView() );
 	}
+
+	@Override
+	protected void onPause()
+	{
+		super.onPause();
+		this.gameController.getView().getInputManager().liberer();
+	}
 }

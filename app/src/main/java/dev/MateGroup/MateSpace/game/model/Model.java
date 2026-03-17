@@ -15,16 +15,17 @@ public class Model
 	private List<Enemie>     lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
+	private boolean          utiliserGyro;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
 	public Model( )
 	{
-		this.spaceship = new Spaceship( 0, 100, 300 );
-
-		this.lstEnemies = new ArrayList<Enemie>();
+		this.spaceship      = new Spaceship( 0, 100, 300 );
+		this.lstEnemies     = new ArrayList<Enemie>();
 		this.lstProjectiles = new ArrayList<Projectile>();
+		this.utiliserGyro   = false;
 	}
 
 	/*╔════════════════════════╗*/
@@ -50,33 +51,15 @@ public class Model
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
-	public List<Enemie> getLstEnemies()
-	{
-		return lstEnemies;
-	}
+	public List<Enemie> getLstEnemies()                          { return lstEnemies;            }
+	public void         setLstEnemies( List<Enemie> lstEnemies ) { this.lstEnemies = lstEnemies; }
 
-	public void setLstEnemies( List<Enemie> lstEnemies )
-	{
-		this.lstEnemies = lstEnemies;
-	}
+	public List<Projectile> getLstProjectiles()                                  { return lstProjectiles;                }
+	public void             setLstProjectiles( List<Projectile> lstProjectiles ) { this.lstProjectiles = lstProjectiles; }
 
-	public List<Projectile> getLstProjectiles()
-	{
-		return lstProjectiles;
-	}
+	public Spaceship getSpaceship()                      { return this.spaceship;      }
+	public void      setSpaceship( Spaceship spaceship ) { this.spaceship = spaceship; }
 
-	public void setLstProjectiles( List<Projectile> lstProjectiles )
-	{
-		this.lstProjectiles = lstProjectiles;
-	}
-
-	public Spaceship getSpaceship()
-	{
-		return spaceship;
-	}
-
-	public void setSpaceship( Spaceship spaceship )
-	{
-		this.spaceship = spaceship;
-	}
+	public boolean utiliserGyro()                       { return this.utiliserGyro;         }
+	public void    setUtiliserGyro(boolean utiliserGyro){ this.utiliserGyro = utiliserGyro; }
 }

@@ -7,6 +7,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.settings.Settings;
 
 public class InputManager implements SensorEventListener
 {
@@ -29,7 +30,7 @@ public class InputManager implements SensorEventListener
 	public InputManager( GameController ctlr, Context context )
 	{
 		this.ctlr         = ctlr;
-		this.utiliserGyro = ctlr.utiliserGyro();
+		this.utiliserGyro = Settings.getUtiliserGyro();
 
 		this.sensorManager = ( SensorManager ) context.getSystemService(Context.SENSOR_SERVICE);
 

@@ -25,7 +25,7 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 		super.onCreate      ( savedInstanceState            );
 		super.setContentView( this.gameController.getView() );
 
-		activerFullscreen();
+		this.activerFullscreen();
 	}
 
 	/*╔════════════════════════╗*/
@@ -63,6 +63,7 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	@Override
 	public void stopActivity()
 	{
-		super.onStop();
+		super.finish();
+		this.gameController.stop();
 	}
 }

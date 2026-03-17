@@ -50,7 +50,6 @@ public class GameController
 	public Spaceship        getSpaceship     () { return this.model.getSpaceship     ();      }
 	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
 	public float            getSpaceshipY    () { return this.model.getSpaceship().getPosY(); }
-	public boolean          utiliserGyro     () { return this.model.utiliserGyro();           }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/
@@ -69,4 +68,11 @@ public class GameController
 	public void majIhm            () { this.view.invalidate (); }
 	public void majModelProjectile() { this.model.createProjectile(); }
 	public void majModelEnemies   () { this.model.createEnemies   (); }
+
+	public void stop()
+	{
+		this.threadGame      .interrupt();
+		this.threadProjectile.interrupt();
+		this.threadEnemies   .interrupt();
+	}
 }

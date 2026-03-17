@@ -1,21 +1,61 @@
 package dev.MateGroup.MateSpace.activities;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.RadioButton;
+import android.widget.SeekBar;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import dev.MateGroup.MateSpace.R;
+import dev.MateGroup.MateSpace.settings.Settings;
 
 public class SettingsActivity extends AppCompatActivity
 {
+
+	private RadioButton radioMouv1;
+	private RadioButton radioMouv2;
+
+	private SeekBar seekBarFPS;
+
+	private TextView txtViewFPSMax;
 
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
 	{
 		super.onCreate( savedInstanceState );
 		setContentView( R.layout.activity_settings );
+
+		this.radioMouv1    = findViewById( R.id.RadioMouv1 );
+		this.radioMouv2    = findViewById( R.id.RadioMouv2 );
+		this.seekBarFPS    = findViewById( R.id.SeekBarFPS );
+		this.txtViewFPSMax = findViewById( R.id.FPSMax     );
+
+		if (! Settings.getUtiliserGyro() )
+		{
+			this.radioMouv1.setChecked( true );
+		}
+		else
+		{
+			this.radioMouv2.setChecked( true );
+		}
+
+		this.seekBarFPS.setProgress( Settings.getFPS() );
+		txtViewFPSMax.setText( getString( R.string.CategFPS, Settings.getFPS() ) );
+
+
+		this.radioMouv1.setOnClickListener( v -> Settings.setUtiliserGyro( false ) );
+		this.radioMouv2.setOnClickListener( v -> Settings.setUtiliserGyro( true  ) );
+
+		this.seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener() {
+			@Override
+			public void onProgressChanged( SeekBar seekBar, int progress, boolean fromUser ) {
+				txtViewFPSMax.setText( getString( R.string.CategFPS, progress ) );
+				Settings.setFPS( progress );
+			}
+			@Override
+			public void onStartTrackingTouch( SeekBar seekBar ) {}
+
+			@Override
+			public void onStopTrackingTouch( SeekBar seekBar ) {}
+		} );
 	}
 }

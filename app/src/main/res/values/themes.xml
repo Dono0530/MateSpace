@@ -6,4 +6,31 @@
     </style>
 
     <style name="Theme.MateSpace" parent="Base.Theme.MateSpace"/>
+
+    <!-- Style personnalisé pour les RadioButtons - Thème Space -->
+    <style name="RadioButtonStyle" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/radio_button_selector</item>
+
+        <!-- FORCE Material Components à utiliser nos couleurs personnalisées -->
+        <item name="useMaterialThemeColors">false</item>
+
+        <!-- Désactive le tint gris/violet par défaut de Material -->
+        <item name="buttonTint">@null</item>
+        <item name="android:buttonTint">@null</item>
+
+        <!-- Ajoute un background au conteneur entier -->
+        <item name="android:background">@drawable/radio_container_background</item>
+
+        <item name="android:textColor">@color/btnText</item>
+        <item name="android:textSize">16sp</item>
+
+        <!-- Marges et Padding ajustés pour le nouveau background -->
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
 </resources>

@@ -5,4 +5,9 @@
     <string name="btnTuto">Tutorial</string>
     <string name="btnScoreBoard">Scoreboard</string>
     <string name="btnSettings">Settings</string>
+    <string name="CategMouvements">Movements</string>
+    <string name="RadioMouv1">Manual</string>
+    <string name="RadioMouv2">Vector</string>
+    <string name="CategTheme">Themes</string>
+    <string name="soon">Coming soon...</string>
 </resources>

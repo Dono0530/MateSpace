@@ -17,6 +17,7 @@ public class Model
 	private Spaceship        spaceship;
 	private int              screenWidth  = 1080;
 	private int              screenHeight = 1920;
+	private boolean          utiliserGyro;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
@@ -27,6 +28,8 @@ public class Model
 
 		this.lstEnemies = new CopyOnWriteArrayList<>();
 		this.lstProjectiles = new CopyOnWriteArrayList<>();
+		this.spaceship      = new Spaceship( 0, 100, 300 );
+		this.utiliserGyro   = false;
 	}
 
 	/*╔════════════════════════╗*/
@@ -50,6 +53,7 @@ public class Model
 	{
 		this.lstEnemies.add( new Enemie() );
 	}
+
 	public void newProjectile()
 	{
 		this.lstProjectiles.add( new Projectile() );
@@ -61,6 +65,7 @@ public class Model
 		//this.spaceship.setPosY(y);
 	}
 
+
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
@@ -68,6 +73,8 @@ public class Model
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
 
+	public boolean utiliserGyro()                       { return this.utiliserGyro;         }
+	public void    setUtiliserGyro(boolean utiliserGyro){ this.utiliserGyro = utiliserGyro; }
 	public void setLstProjectiles( List<Projectile> lstProjectiles ) { this.lstProjectiles = lstProjectiles; }
 	public void setLstEnemies    ( List<Enemie>     lstEnemies     ) { this.lstEnemies     = lstEnemies;     }
 	public void setSpaceship     ( Spaceship        spaceship      ) { this.spaceship      = spaceship;   	 }

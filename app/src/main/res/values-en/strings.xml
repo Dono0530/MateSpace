@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MateSpace</string>
+    <string name="btnPlay">New Game</string>
+    <string name="btnTuto">Tutorial</string>
+    <string name="btnScoreBoard">Scoreboard</string>
+    <string name="btnSettings">Settings</string>
+</resources>

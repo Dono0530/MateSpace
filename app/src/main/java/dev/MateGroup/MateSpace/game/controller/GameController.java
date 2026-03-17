@@ -22,7 +22,7 @@ public class GameController
 	private ThreadProjectile threadProjectile;
 
 	/*╔════════════════════════╗*/
-	/*║     Controlleur        ║*/
+	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
 	public GameController( Context context )
 	{
@@ -36,10 +36,13 @@ public class GameController
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
-	public View             getView          () { return this.view;                      }
-	public List<Enemie>     getLstEnemies    () { return this.model.getLstEnemies    (); }
-	public List<Projectile> getLstProjectiles() { return this.model.getLstProjectiles(); }
-	public Spaceship        getSpaceship     () { return this.model.getSpaceship     (); }
+	public View             getView          () { return this.view;                           }
+	public List<Enemie>     getLstEnemies    () { return this.model.getLstEnemies    ();      }
+	public List<Projectile> getLstProjectiles() { return this.model.getLstProjectiles();      }
+	public Spaceship        getSpaceship     () { return this.model.getSpaceship     ();      }
+	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
+	public float            getSpaceshipY    () { return this.model.getSpaceship().getPosY(); }
+	public boolean          utiliserGyro     () { return this.model.utiliserGyro();           }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/

@@ -1,45 +1,100 @@
 package dev.MateGroup.MateSpace.game.view.input;
 
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+
 import dev.MateGroup.MateSpace.game.controller.GameController;
 
-public class InputManager
+public class InputManager implements SensorEventListener
 {
 
 	/*╔════════════════════════╗*/
-	/*║       Attribut         ║*/
+	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
 	private GameController ctlr;
+	private boolean        utiliserGyro;
+	private SensorManager  sensorManager;
 
-	private float posX;
-	private float posY;
+	// Swipe
+	private float touchX;
+	private float touchY;
+
+	private static final float SENSIBILITE_GYRO = 12f; // rad/s → px
 
 	/*╔════════════════════════╗*/
-	/*║     Controlleur        ║*/
+	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public InputManager( GameController ctlr )
+	public InputManager( GameController ctlr, Context context )
 	{
-		this.ctlr = ctlr;
-		this.posX = 0;
-		this.posY = 0;
+		this.ctlr         = ctlr;
+		this.utiliserGyro = ctlr.utiliserGyro();
+
+		this.sensorManager = ( SensorManager ) context.getSystemService(Context.SENSOR_SERVICE);
+
+		if ( this.utiliserGyro && this.sensorManager != null )
+		{
+			Sensor gyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
+			if ( gyroscope != null ) {sensorManager.registerListener(this, gyroscope, SensorManager.SENSOR_DELAY_GAME);}
+		}
 	}
 
 	/*╔════════════════════════╗*/
-	/*║   Getters/Setters      ║*/
+	/*║   Touch (swipe)        ║*/
 	/*╚════════════════════════╝*/
-
-	public float getPosX() { return posX; }
-	public float getPosY() { return posY; }
-
-	/*╔════════════════════════╗*/
-	/*║        Méthodes        ║*/
-	/*╚════════════════════════╝*/
-
-	public boolean updatePosition( float x, float y )
+	public boolean onTouchDown( float x, float y )
 	{
-		this.posX = x;
-		this.posY = y;
-		this.ctlr.bougerSpaceship(x, 100);
+		this.touchX = x;
+		this.touchY = y;
 		return true;
 	}
+
+	public boolean onTouchMove( float x, float y )
+	{
+		this.touchX = x;
+		this.touchY = y;
+		if ( !this.utiliserGyro ) { this.ctlr.bougerSpaceship(this.touchX, this.touchY); }
+		return true;
+	}
+
+	/*╔════════════════════════╗*/
+	/*║   Gyroscope            ║*/
+	/*╚════════════════════════╝*/
+	@Override
+	public void onSensorChanged( SensorEvent event )
+	{
+		if ( !this.utiliserGyro )                              { return; }
+		if ( event.sensor.getType() != Sensor.TYPE_GYROSCOPE ) { return; }
+
+		// event.values[0] = rotation axe X (haut/bas du tel → déplace Y)
+		// event.values[1] = rotation axe Y (gauche/droite du tel → déplace X)
+		float deltaX = event.values[1] * InputManager.SENSIBILITE_GYRO;
+		float deltaY = event.values[0] * InputManager.SENSIBILITE_GYRO;
+
+		float newX = this.ctlr.getSpaceshipX() + deltaX;
+		float newY = this.ctlr.getSpaceshipY() + deltaY;
+
+		this.ctlr.bougerSpaceship(newX, newY);
+	}
+
+	@Override
+	public void onAccuracyChanged( Sensor sensor, int accuracy ) {}
+
+	/*╔════════════════════════╗*/
+	/*║   Libération           ║*/
+	/*╚════════════════════════╝*/
+	public void liberer()
+	{
+		if ( this.sensorManager != null ) { this.sensorManager.unregisterListener(this); }
+	}
+
+	/*╔════════════════════════╗*/
+	/*║   Getters              ║*/
+	/*╚════════════════════════╝*/
+	public float getTouchX()      { return this.touchX;      }
+	public float getTouchY()      { return this.touchY;       }
+	public boolean utiliserGyro() { return this.utiliserGyro; }
 
 }

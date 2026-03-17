@@ -1,24 +1,43 @@
 package dev.MateGroup.MateSpace.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.DisplayMetrics;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
-
 import dev.MateGroup.MateSpace.R;
-import dev.MateGroup.MateSpace.game.controller.GameController;
-import dev.MateGroup.MateSpace.game.model.Model;
-import dev.MateGroup.MateSpace.game.view.View;
+
 
 public class MainActivity extends AppCompatActivity
 {
-
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
 	{
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_main);
+		super     .onCreate      ( savedInstanceState       );
+		this      .setContentView( R.layout.activity_main   );
+
+		Button btnPlay       = findViewById( R.id.btnPlay       );
+		Button btnTuto       = findViewById( R.id.btnTuto       );
+		Button btnScoreBoard = findViewById( R.id.btnScoreBoard );
+		Button btnSettings   = findViewById( R.id.btnSettings   );
+
+		btnPlay.setOnClickListener( event -> {
+			Intent intent = new Intent( MainActivity.this, GameActivity.class);
+			startActivity(intent);
+		});
+
+		btnTuto.setOnClickListener( event -> {/*
+			Intent intent = new Intent( MainActivity.this, TutoActivity.class);
+			startActivity(intent);*/
+		});
+		btnScoreBoard.setOnClickListener( event -> {/*
+			Intent intent = new Intent( MainActivity.this, ScoreBoardActivity.class);
+			startActivity(intent);*/
+		});
+		btnSettings.setOnClickListener( event -> {/*
+			Intent intent = new Intent( MainActivity.this, SettingsActivity.class);
+			startActivity(intent);*/
+		});
+
 	}
 
 }

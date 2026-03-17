@@ -53,7 +53,7 @@ public class Draw
 		paint.setColor (Color.CYAN);
 		float sx   = this.ctrl.getSpaceship().getPosX();
 		float sy   = this.ctrl.getSpaceship().getPosY();
-		float size = 60f;
+		float size = 120f;
 		Path ship = new Path();
 		ship.moveTo(sx, sy - size);                // pointe haute
 		ship.lineTo(sx - size / 2f, sy + size); // bas gauche

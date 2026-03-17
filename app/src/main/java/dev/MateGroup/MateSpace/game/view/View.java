@@ -6,6 +6,7 @@ import android.graphics.Color;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
+import dev.MateGroup.MateSpace.game.view.input.InputManager;
 
 public class View extends android.view.View
 {
@@ -13,6 +14,7 @@ public class View extends android.view.View
 	/*         Attributs         */
 	/*---------------------------*/
 	private GameController ctlr;
+	private InputManager   inputManager;
 	private Draw           draw;
 
 	/*---------------------------*/
@@ -21,8 +23,10 @@ public class View extends android.view.View
 	public View( Context context, GameController ctlr )
 	{
 		super(context);
-		this.ctlr = ctlr;
-		this.draw = new Draw ( ctlr );
+		this.ctlr         = ctlr;
+		this.draw         = new Draw ( ctlr );
+		this.inputManager = new InputManager( ctlr );
+
 	}
 
 	/*---------------------------*/
@@ -34,7 +38,7 @@ public class View extends android.view.View
 		super.onSizeChanged(width, height, oldw, oldh);
 
 		this.ctlr.getSpaceship().setPosX(width / 2f);
-		this.ctlr.getSpaceship().setPosY(height - 150);
+		this.ctlr.getSpaceship().setPosY(height - 375f);
 	}
 
 	@Override
@@ -48,5 +52,14 @@ public class View extends android.view.View
 		this.draw.drawSpaceship  ( canvas );
 	}
 
+	@Override
+	public boolean onTouchEvent( android.view.MotionEvent event )
+	{
+		float x = event.getX();
+		float y = event.getY();
+		this.inputManager.updatePosition(x, y);
 
+		//this.invalidate();
+		return true;
+	}
 }

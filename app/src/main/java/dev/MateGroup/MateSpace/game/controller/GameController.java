@@ -27,6 +27,7 @@ public class GameController
 		this.model      = new Model( );
 		this.view       = new View       ( context , this );
 		this.threadGame = new ThreadGame ( this           );
+		this.gameBoucle();
 	}
 
 	/*╔════════════════════════╗*/
@@ -42,4 +43,6 @@ public class GameController
 	/*╚════════════════════════╝*/
 	public void gameBoucle() { this.threadGame.start (); }
 	public void maj       () { this.view.invalidate  (); }
+
+	public void bougerSpaceship( float x, float y ) { this.model.bougerSpaceship(x, y); }
 }

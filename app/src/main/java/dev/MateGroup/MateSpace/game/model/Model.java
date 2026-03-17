@@ -22,6 +22,7 @@ public class Model
 	public Model( )
 	{
 		this.spaceship = new Spaceship( 0, 100, 300 );
+
 		this.lstEnemies = new ArrayList<Enemie>();
 		this.lstProjectiles = new ArrayList<Projectile>();
 	}
@@ -37,6 +38,12 @@ public class Model
 	public void newProjectile()
 	{
 		this.lstProjectiles.add( new Projectile() );
+	}
+
+	public void bougerSpaceship( float x, float y )
+	{
+		this.spaceship.setPosX(x);
+		//this.spaceship.setPosY(y);
 	}
 
 

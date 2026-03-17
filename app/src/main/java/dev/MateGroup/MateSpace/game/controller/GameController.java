@@ -5,6 +5,7 @@ import dev.MateGroup.MateSpace.game.model.Model;
 import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
+import dev.MateGroup.MateSpace.game.model.thread.ThreadEnemies;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadGame;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadProjectile;
 import dev.MateGroup.MateSpace.game.view.View;
@@ -21,6 +22,8 @@ public class GameController
 	private ThreadGame       threadGame;
 	private ThreadProjectile threadProjectile;
 
+	private ThreadEnemies    threadEnemies;
+
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
@@ -30,6 +33,7 @@ public class GameController
 		this.view             = new View             ( context , this );
 		this.threadGame       = new ThreadGame       ( this           );
 		this.threadProjectile = new ThreadProjectile ( this           );
+		this.threadEnemies    = new ThreadEnemies    ( this           );
 		this.gameBoucle();
 	}
 
@@ -51,9 +55,11 @@ public class GameController
 	{
 		this.threadGame      .start ();
 		this.threadProjectile.start ();
+		this.threadEnemies   .start ();
 	}
 	public void bougerSpaceship( float x, float y ) { this.model.bougerSpaceship(x, y); }
 	public void setScreenDimensions(int width, int height) { this.model.setScreenDimensions(width, height); }
+	public void createEnemies() { this.model.createEnemies(); }
 
 	public void maj ()
 	{
@@ -61,6 +67,8 @@ public class GameController
 		this.view .invalidate  ();
 	}
 	public void majIhm  () { this.view.invalidate (); }
-	public void majModel() { this.model.createProjectile(); }
+	public void majModelProjectile() { this.model.createProjectile(); }
+	public void majModelEnemies   () { this.model.createEnemies   (); }
+
 
 }

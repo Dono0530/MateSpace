@@ -24,9 +24,9 @@ public class Model
 	/*╚════════════════════════╝*/
 	public Model( )
 	{
-		this.spaceship = new Spaceship( 0, 100, 300 );
+		this.spaceship      = new Spaceship( 0, 100, 300 );
 
-		this.lstEnemies = new CopyOnWriteArrayList<>();
+		this.lstEnemies     = new CopyOnWriteArrayList<>();
 		this.lstProjectiles = new CopyOnWriteArrayList<>();
 		this.spaceship      = new Spaceship( 0, 100, 300 );
 		this.utiliserGyro   = false;
@@ -37,11 +37,41 @@ public class Model
 	/*╚════════════════════════╝*/
 	public void maj()
 	{
+		for( Projectile p : this.lstProjectiles ) { p.setPosY( p.getPosY() - 30 ); }
+		for( Enemie     e : this.lstEnemies     ) { e.setPosY( e.getPosY() + 15 ); }
+
+		this.lstProjectiles.removeIf(p -> p.getPosY() < 0);
+		this.lstEnemies    .removeIf(e -> e.getPosY() > this.screenHeight);
+
+		this.checkCollisions();
+	}
+
+	private void checkCollisions()
+	{
 		for( Projectile p : this.lstProjectiles )
 		{
-			p.setPosY( p.getPosY() - 30 );
+			for( Enemie e : this.lstEnemies )
+			{
+				if( e.possedePoint(p.getPosX(), p.getPosY()) )
+				{
+					e.setPv( e.getPv() - p.getDeagt() );
+					this.lstProjectiles.remove(p);
+					if( e.getPv() <= 0 ) { this.lstEnemies.remove(e);}
+
+					break;
+				}
+			}
 		}
-		this.lstProjectiles.removeIf(p -> p.getPosY() < 0);
+
+		for( Enemie e : this.lstEnemies )
+		{
+			if( this.spaceship.possedePoint(e.getPosX(), e.getPosY()) )
+			{
+				this.spaceship.setPv( this.spaceship.getPv() - 20 );
+
+				System.exit(0);
+			}
+		}
 	}
 
 	public void createProjectile()
@@ -49,16 +79,11 @@ public class Model
 		this.lstProjectiles.add( new Projectile( this.spaceship.getPosX(), this.spaceship.getPosY() - 60 ) );
 	}
 
-	public void newEnemies()
+	public void createEnemies()
 	{
-		this.lstEnemies.add( new Enemie() );
+		float randomX = (float) (Math.random() * this.screenWidth);
+		this.lstEnemies.add( new Enemie(30, randomX, -100f));
 	}
-
-	public void newProjectile()
-	{
-		this.lstProjectiles.add( new Projectile() );
-	}
-
 	public void bougerSpaceship( float x, float y )
 	{
 		this.spaceship.setPosX(x);
@@ -72,11 +97,13 @@ public class Model
 	public List<Enemie>     getLstEnemies    () { return this.lstEnemies;     }
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
-
 	public boolean utiliserGyro()                       { return this.utiliserGyro;         }
+
+
 	public void    setUtiliserGyro(boolean utiliserGyro){ this.utiliserGyro = utiliserGyro; }
-	public void setLstProjectiles( List<Projectile> lstProjectiles ) { this.lstProjectiles = lstProjectiles; }
-	public void setLstEnemies    ( List<Enemie>     lstEnemies     ) { this.lstEnemies     = lstEnemies;     }
-	public void setSpaceship     ( Spaceship        spaceship      ) { this.spaceship      = spaceship;   	 }
-	public void setScreenDimensions(int width, int height) { this.screenWidth = width; this.screenHeight = height; }
+	public void    setLstProjectiles( List<Projectile> lstProjectiles ) { this.lstProjectiles = lstProjectiles; }
+	public void    setLstEnemies    ( List<Enemie>     lstEnemies     ) { this.lstEnemies     = lstEnemies;     }
+	public void    setSpaceship     ( Spaceship        spaceship      ) { this.spaceship      = spaceship;   	 }
+	public void    setScreenDimensions(int width, int height) { this.screenWidth = width; this.screenHeight = height; }
+
 }

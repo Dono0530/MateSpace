@@ -16,6 +16,7 @@ public class Projectile
 	/*---------------------------*/
 	public Projectile(float posX, float posY)
 	{
+		this.degat = 15;
 		this.posX  = posX;
 		this.posY  = posY;
 	}
@@ -30,11 +31,11 @@ public class Projectile
 	/*---------------------------*/
 	/* Accesseurs/Modificateurs  */
 	/*---------------------------*/
-	public int getDeagt() {return this.degat;}
-	public float getPosY () {return this.posY; }
-	public float getPosX () {return this.posX; }
+	public synchronized int getDeagt() {return this.degat;}
+	public synchronized float getPosY () {return this.posY; }
+	public synchronized float getPosX () {return this.posX; }
 
-	public void setDegat(int degat) {this.degat = degat;}
-	public void setPosX (float posX ) {this.posX = posX;  }
-	public void setPosY (float posY ) {this.posY = posY;  }
+	public synchronized void setDegat(int degat) {this.degat = degat;}
+	public synchronized void setPosX (float posX ) {this.posX = posX;  }
+	public synchronized void setPosY (float posY ) {this.posY = posY;  }
 }

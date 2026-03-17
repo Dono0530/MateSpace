@@ -39,9 +39,15 @@ public class Spaceship
 	public synchronized void setPosX(float posX) { this.posX = posX; }
 	public synchronized void setPosY(float posY) { this.posY = posY; }
 
-
-	public boolean possede(float x, float y)
+	public boolean possedePoint(float x, float y)
 	{
-		return true;
+		// Rayon de collision (triangle : base 120 et hauteur 240)
+		float shipRadius = 80f;
+
+		float dx       = x - this.posX;
+		float dy       = y - this.posY;
+		float distance = (float) Math.sqrt(dx * dx + dy * dy);
+
+		return distance < shipRadius;
 	}
 }

@@ -28,7 +28,7 @@ public class ThreadProjectile extends Thread
 			{
 				lastTime = currentTime;
 
-				this.ctrl.majModel();
+				this.ctrl.majModelProjectile();
 			}
 		}
 	}

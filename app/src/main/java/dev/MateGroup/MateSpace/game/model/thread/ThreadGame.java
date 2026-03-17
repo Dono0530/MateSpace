@@ -4,7 +4,7 @@ import dev.MateGroup.MateSpace.game.controller.GameController;
 
 public class ThreadGame extends Thread
 {
-	public static final long  FPS        = 60;
+	public static final long  FPS        = 120;
 	private static final long DUREE_TICK =  1000 / FPS;
 
 	private GameController     ctrl;

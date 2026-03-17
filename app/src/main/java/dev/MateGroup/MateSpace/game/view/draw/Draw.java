@@ -22,7 +22,7 @@ public class Draw
 
 	public void drawProjectiles( Canvas canvas )
 	{
-		paint.setColor(Color.RED);
+		paint.setColor(Color.YELLOW);
 		paint.setStyle(Paint.Style.FILL);
 		for ( Projectile p : this.ctrl.getLstProjectiles () )
 		{
@@ -50,7 +50,7 @@ public class Draw
 
 	public void drawSpaceship( Canvas canvas)
 	{
-		paint.setColor (Color.CYAN);
+		paint.setColor (Color.BLUE);
 		float sx   = this.ctrl.getSpaceship().getPosX();
 		float sy   = this.ctrl.getSpaceship().getPosY();
 		float size = 120f;

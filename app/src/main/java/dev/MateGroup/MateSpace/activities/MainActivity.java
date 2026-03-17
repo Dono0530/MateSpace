@@ -33,9 +33,9 @@ public class MainActivity extends AppCompatActivity
 			Intent intent = new Intent( MainActivity.this, ScoreBoardActivity.class);
 			startActivity(intent);*/
 		});
-		btnSettings.setOnClickListener( event -> {/*
+		btnSettings.setOnClickListener( event -> {
 			Intent intent = new Intent( MainActivity.this, SettingsActivity.class);
-			startActivity(intent);*/
+			startActivity(intent);
 		});
 
 	}

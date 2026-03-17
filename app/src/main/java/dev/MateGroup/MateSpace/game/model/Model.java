@@ -3,6 +3,7 @@ package dev.MateGroup.MateSpace.game.model;
 import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
+import dev.MateGroup.MateSpace.game.model.entity.enemyType.EnemyType;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.List;
@@ -26,8 +27,8 @@ public class Model
 	{
 		this.spaceship      = new Spaceship( 0, 100, 300 );
 
-		this.lstEnemies     = new CopyOnWriteArrayList<>();
-		this.lstProjectiles = new CopyOnWriteArrayList<>();
+		this.lstEnemies     = new CopyOnWriteArrayList<Enemie    >();
+		this.lstProjectiles = new CopyOnWriteArrayList<Projectile>();
 		this.spaceship      = new Spaceship( 0, 100, 300 );
 		this.utiliserGyro   = false;
 	}
@@ -82,7 +83,7 @@ public class Model
 	public void createEnemies()
 	{
 		float randomX = (float) (Math.random() * this.screenWidth);
-		this.lstEnemies.add( new Enemie(30, -100f, randomX));
+		this.lstEnemies.add ( new Enemie(30, -100f, randomX, 40f, EnemyType.ASTEROIDE));
 	}
 	public void bougerSpaceship( float x, float y )
 	{
@@ -97,13 +98,12 @@ public class Model
 	public List<Enemie>     getLstEnemies    () { return this.lstEnemies;     }
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
-	public boolean utiliserGyro()                       { return this.utiliserGyro;         }
+	public boolean          utiliserGyro     () { return this.utiliserGyro;   }
 
-
-	public void    setUtiliserGyro(boolean utiliserGyro){ this.utiliserGyro = utiliserGyro; }
-	public void    setLstProjectiles( List<Projectile> lstProjectiles ) { this.lstProjectiles = lstProjectiles; }
-	public void    setLstEnemies    ( List<Enemie>     lstEnemies     ) { this.lstEnemies     = lstEnemies;     }
-	public void    setSpaceship     ( Spaceship        spaceship      ) { this.spaceship      = spaceship;   	 }
-	public void    setScreenDimensions(int width, int height) { this.screenWidth = width; this.screenHeight = height; }
+	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
+	public void    setUtiliserGyro    (boolean          utiliserGyro  ) { this.utiliserGyro   = utiliserGyro;                      }
+	public void    setLstProjectiles  (List<Projectile> lstProjectiles) { this.lstProjectiles = lstProjectiles;                    }
+	public void    setLstEnemies      (List<Enemie>     lstEnemies    ) { this.lstEnemies     = lstEnemies;                        }
+	public void    setSpaceship       (Spaceship        spaceship     ) { this.spaceship      = spaceship;   	                   }
 
 }

@@ -10,7 +10,6 @@ import dev.MateGroup.MateSpace.game.controller.GameController;
 
 public class InputManager implements SensorEventListener
 {
-
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/

@@ -11,40 +11,57 @@ import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 
 public class Draw
 {
+	/*╔════════════════════════╗*/
+	/*║      Constantes        ║*/
+	/*╚════════════════════════╝*/
+	private static final int   COLOR_PROJECTILE = Color.YELLOW;
+	private static final int   COLOR_ENEMY      = Color.RED;
+	private static final int   COLOR_SPACESHIP  = Color.BLUE;
+	private static final float SIZE_SPACESHIP   = 120f;
+	private static final float SIZE_PROJECTILE  = 10f;
+
+
+
+	/*╔════════════════════════╗*/
+	/*║       Attributs        ║*/
+	/*╚════════════════════════╝*/
 	private GameController ctrl;
 	private Paint          paint;
 
+	/*╔════════════════════════╗*/
+	/*║     Constructeur       ║*/
+	/*╚════════════════════════╝*/
 	public Draw(GameController ctrl)
 	{
 		this.ctrl  = ctrl;
 		this.paint = new Paint();
 	}
 
+	/*╔════════════════════════╗*/
+	/*║    Méthodes dessins    ║*/
+	/*╚════════════════════════╝*/
 	public void drawProjectiles( Canvas canvas )
 	{
-		paint.setColor(Color.YELLOW);
-		paint.setStyle(Paint.Style.FILL);
-		for ( Projectile p : this.ctrl.getLstProjectiles () )
+		this.paint.setColor(Color.YELLOW    );
+		this.paint.setStyle(Paint.Style.FILL);
+
+		float posX, posY;
+		for ( Projectile p : this.ctrl.getLstProjectiles() )
 		{
-			canvas.drawRect(p.getPosX() - 5, p.getPosY() - 20, p.getPosX() + 5, p.getPosY() + 5, paint);
+			posY = p.getPosY();
+			posX = p.getPosX();
+
+			canvas.drawCircle(posX, posY, Draw.SIZE_PROJECTILE, this.paint);
 		}
 	}
 
-	public void Enemies( Canvas canvas )
+	public void drawEnemies( Canvas canvas )
 	{
-		paint.setColor(Color.RED);
+		this.paint.setColor(Color.RED);
+
 		for ( Enemie e : this.ctrl.getLstEnemies () )
 		{
-			float ex      = e.getPosX();
-			float ey      = e.getPosY();
-			float r       = 40f;
-			Path  diamond = new Path();
-			diamond.moveTo(ex, ey - r);      // haut
-			diamond.lineTo(ex + r, ey);      // droite
-			diamond.lineTo(ex, ey + r);      // bas
-			diamond.lineTo(ex - r, ey);      // gauche
-			diamond.close();
-			canvas.drawPath(diamond, paint);
+			canvas.drawPath(e.getPath(), this.paint);
 		}
 	}
 

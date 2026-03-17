@@ -11,40 +11,39 @@ import dev.MateGroup.MateSpace.game.view.input.InputManager;
 
 public class View extends android.view.View
 {
-	/*---------------------------*/
-	/*         Attributs         */
-	/*---------------------------*/
+	/*╔════════════════════════╗*/
+	/*║       Attributs        ║*/
+	/*╚════════════════════════╝*/
 	private GameController ctlr;
 	private InputManager   inputManager;
 	private Draw           draw;
 
-	/*---------------------------*/
-	/*       Constructeur        */
-	/*---------------------------*/
+	/*╔════════════════════════╗*/
+	/*║     Constructeur       ║*/
+	/*╚════════════════════════╝*/
 	public View( Context context, GameController ctlr )
 	{
 		super(context);
 		this.ctlr         = ctlr;
 		this.draw         = new Draw ( ctlr );
 		this.inputManager = new InputManager( ctlr, context );
-
 	}
 
-	/*---------------------------*/
-	/*       Getters             */
-	/*---------------------------*/
+	/*╔════════════════════════╗*/
+	/*║      Accesseurs        ║*/
+	/*╚════════════════════════╝*/
 	public InputManager getInputManager() { return this.inputManager; }
 
-	/*---------------------------*/
-	/*         Méthodes          */
-	/*---------------------------*/
+	/*╔════════════════════════╗*/
+	/*║    Méthodes Override   ║*/
+	/*╚════════════════════════╝*/
 	@Override
 	protected void onSizeChanged(int width, int height, int oldw, int oldh)
 	{
 		super.onSizeChanged(width, height, oldw, oldh);
 
-		this.ctlr.setScreenDimensions(width, height);
-		this.ctlr.getSpaceship().setPosX(width / 2f);
+		this.ctlr.setScreenDimensions   (width, height);
+		this.ctlr.getSpaceship().setPosX(width /    2f);
 		this.ctlr.getSpaceship().setPosY(height - 375f);
 	}
 
@@ -55,7 +54,7 @@ public class View extends android.view.View
 		canvas.drawColor(Color.BLACK);
 
 		this.draw.drawProjectiles( canvas );
-		this.draw.Enemies        ( canvas );
+		this.draw.drawEnemies    ( canvas );
 		this.draw.drawSpaceship  ( canvas );
 	}
 
@@ -67,16 +66,12 @@ public class View extends android.view.View
 
 		switch ( event.getAction() )
 		{
-			case MotionEvent.ACTION_DOWN:
-				this.inputManager.onTouchDown(x, y);
-				break;
-			case MotionEvent.ACTION_MOVE:
-				this.inputManager.onTouchMove(x, y);
-				break;
-			case MotionEvent.ACTION_UP:
-			case MotionEvent.ACTION_CANCEL:
-				break;
+			case MotionEvent.ACTION_DOWN   : {this.inputManager.onTouchDown (x, y); break;}
+			case MotionEvent.ACTION_MOVE   : {this.inputManager.onTouchMove (x, y); break;}
+			case MotionEvent.ACTION_UP     : {                                      break;}
+			case MotionEvent.ACTION_CANCEL : {                                      break;}
 		}
+
 		return true;
 	}
 }

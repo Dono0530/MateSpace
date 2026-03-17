@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/MainBackground"
+              android:baselineAligned="false"
+              android:orientation="horizontal"
+              android:padding="10dp">
+
+    <!-- Partie Gauche : Titre -->
+    <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+        <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/border_linear_layout"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/AppName"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Partie Droite : Boutons -->
+    <!-- J'ai ajouté un ScrollView au cas où l'écran serait très petit en hauteur -->
+    <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/border_linear_layout"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="15dp">
+
+                <Button
+                        android:id="@+id/btnPlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:backgroundTint="@color/button_background_tint"
+                        android:elevation="6dp"
+                        android:shadowColor="@color/AppName"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="8"
+                        android:text="@string/btnPlay"
+                        android:textColor="@color/btnText"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                <Button
+                        android:id="@+id/btnTuto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:backgroundTint="@color/button_background_tint"
+                        android:elevation="6dp"
+                        android:shadowColor="@color/AppName"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="8"
+                        android:text="@string/btnTuto"
+                        android:textColor="@color/btnText"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                <Button
+                        android:id="@+id/btnScoreBoard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:backgroundTint="@color/button_background_tint"
+                        android:elevation="6dp"
+                        android:shadowColor="@color/AppName"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="8"
+                        android:text="@string/btnScoreBoard"
+                        android:textColor="@color/btnText"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                <Button
+                        android:id="@+id/btnSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:backgroundTint="@color/button_background_tint"
+                        android:elevation="6dp"
+                        android:shadowColor="@color/AppName"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="8"
+                        android:text="@string/btnSettings"
+                        android:textColor="@color/btnText"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

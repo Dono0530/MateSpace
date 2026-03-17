@@ -5,11 +5,18 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IGameActivity;
 
-public class GameActivity extends AppCompatActivity
+public class GameActivity extends AppCompatActivity implements IGameActivity
 {
+	/*╔════════════════════════╗*/
+	/*║   Run : Thread         ║*/
+	/*╚════════════════════════╝*/
 	private GameController gameController;
 
+	/*╔════════════════════════╗*/
+	/*║   Run : Thread         ║*/
+	/*╚════════════════════════╝*/
 	@Override
 	protected void onCreate(Bundle savedInstanceState)
 	{
@@ -21,6 +28,9 @@ public class GameActivity extends AppCompatActivity
 		activerFullscreen();
 	}
 
+	/*╔════════════════════════╗*/
+	/*║   Run : Thread         ║*/
+	/*╚════════════════════════╝*/
 	@Override
 	protected void onResume()
 	{
@@ -45,5 +55,14 @@ public class GameActivity extends AppCompatActivity
 			| View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
 			| View.SYSTEM_UI_FLAG_LAYOUT_STABLE
 		);
+	}
+
+	/*╔════════════════════════╗*/
+	/*║   Méthodes : interface ║*/
+	/*╚════════════════════════╝*/
+	@Override
+	public void stopActivity()
+	{
+		super.onStop();
 	}
 }

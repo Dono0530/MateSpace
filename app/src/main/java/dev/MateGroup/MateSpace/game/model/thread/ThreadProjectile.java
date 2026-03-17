@@ -4,18 +4,27 @@ import dev.MateGroup.MateSpace.game.controller.GameController;
 
 public class ThreadProjectile extends Thread
 {
+	/*╔════════════════════════╗*/
+	/*║   Attributs            ║*/
+	/*╚════════════════════════╝*/
 	public static final long  FPS        = 7;
 	private static final long DUREE_TICK =  1000 / FPS;
 
 	private GameController     ctrl;
 	private boolean            estLancee;
 
+	/*╔════════════════════════╗*/
+	/*║   Constructeur         ║*/
+	/*╚════════════════════════╝*/
 	public ThreadProjectile ( GameController ctrl )
 	{
 		this.ctrl      = ctrl;
 		this.estLancee = true;
 	}
 
+	/*╔════════════════════════╗*/
+	/*║   Run : Thread         ║*/
+	/*╚════════════════════════╝*/
 	public void run()
 	{
 		long lastTime = System.currentTimeMillis();

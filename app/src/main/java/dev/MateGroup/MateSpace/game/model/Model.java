@@ -1,9 +1,9 @@
 package dev.MateGroup.MateSpace.game.model;
 
-import dev.MateGroup.MateSpace.game.model.entity.Enemie;
-import dev.MateGroup.MateSpace.game.model.entity.Projectile;
-import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
-import dev.MateGroup.MateSpace.game.model.entity.enemyType.EnemyType;
+import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
+import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
+import dev.MateGroup.MateSpace.game.model.entity.spaceship.Spaceship;
+import dev.MateGroup.MateSpace.interfaces.IGameActivity;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.List;
@@ -11,35 +11,37 @@ import java.util.List;
 public class Model
 {
 	/*╔════════════════════════╗*/
-	/*║       Attributs        ║*/
+	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
-	private List<Enemie>     lstEnemies;
+	private  IGameActivity iGameActivity;
+	private List<Enemy     > lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
+
 	private int              screenWidth  = 1080;
 	private int              screenHeight = 1920;
 	private boolean          utiliserGyro;
 
 	/*╔════════════════════════╗*/
-	/*║     Constructeur       ║*/
+	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public Model( )
+	public Model( IGameActivity iGameActivity )
 	{
-		this.spaceship      = new Spaceship( 0, 100, 300 );
-
-		this.lstEnemies     = new CopyOnWriteArrayList<Enemie    >();
+		this.iGameActivity  = iGameActivity;
+		this.lstEnemies     = new CopyOnWriteArrayList<Enemy     >();
 		this.lstProjectiles = new CopyOnWriteArrayList<Projectile>();
 		this.spaceship      = new Spaceship( 0, 100, 300 );
+
 		this.utiliserGyro   = false;
 	}
 
 	/*╔════════════════════════╗*/
-	/*║       Méthodes         ║*/
+	/*║   Méthodes             ║*/
 	/*╚════════════════════════╝*/
 	public void maj()
 	{
 		for( Projectile p : this.lstProjectiles ) { p.setPosY( p.getPosY() - 30 ); }
-		for( Enemie     e : this.lstEnemies     ) { e.setPosY( e.getPosY() + 15 ); }
+		for( Enemy      e : this.lstEnemies     ) { e.setPosY( e.getPosY() + 15 ); }
 
 		this.lstProjectiles.removeIf(p -> p.getPosY() < 0);
 		this.lstEnemies    .removeIf(e -> e.getPosY() > this.screenHeight);
@@ -51,12 +53,13 @@ public class Model
 	{
 		for( Projectile p : this.lstProjectiles )
 		{
-			for( Enemie e : this.lstEnemies )
+			for( Enemy e : this.lstEnemies )
 			{
-				if( e.possedePoint(p.getPosX(), p.getPosY()) )
+				if( e.containsPoint( p.getPosX(), p.getPosY() ) )
 				{
-					e.setPv( e.getPv() - p.getDeagt() );
+					e.setPv( e.getPv() - p.getDegat() );
 					this.lstProjectiles.remove(p);
+
 					if( e.getPv() <= 0 ) { this.lstEnemies.remove(e);}
 
 					break;
@@ -64,13 +67,13 @@ public class Model
 			}
 		}
 
-		for( Enemie e : this.lstEnemies )
+		for( Enemy e : this.lstEnemies )
 		{
-			if( this.spaceship.possedePoint(e.getPosX(), e.getPosY()) )
+			if( this.spaceship.containsPoint( e.getPosX(), e.getPosY() ) )
 			{
 				this.spaceship.setPv( this.spaceship.getPv() - 20 );
 
-				System.exit(0);
+				this.iGameActivity.stopActivity();
 			}
 		}
 	}
@@ -83,7 +86,7 @@ public class Model
 	public void createEnemies()
 	{
 		float randomX = (float) (Math.random() * this.screenWidth);
-		this.lstEnemies.add ( new Enemie(30, -100f, randomX, 40f, EnemyType.ASTEROIDE));
+		this.lstEnemies.add ( new Enemy(30, -100f, randomX ) );
 	}
 	public void bougerSpaceship( float x, float y )
 	{
@@ -95,7 +98,7 @@ public class Model
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
-	public List<Enemie>     getLstEnemies    () { return this.lstEnemies;     }
+	public List<Enemy     > getLstEnemies    () { return this.lstEnemies;     }
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
 	public boolean          utiliserGyro     () { return this.utiliserGyro;   }
@@ -103,7 +106,7 @@ public class Model
 	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
 	public void    setUtiliserGyro    (boolean          utiliserGyro  ) { this.utiliserGyro   = utiliserGyro;                      }
 	public void    setLstProjectiles  (List<Projectile> lstProjectiles) { this.lstProjectiles = lstProjectiles;                    }
-	public void    setLstEnemies      (List<Enemie>     lstEnemies    ) { this.lstEnemies     = lstEnemies;                        }
+	public void    setLstEnemies      (List<Enemy     > lstEnemies    ) { this.lstEnemies     = lstEnemies;                        }
 	public void    setSpaceship       (Spaceship        spaceship     ) { this.spaceship      = spaceship;   	                   }
 
 }

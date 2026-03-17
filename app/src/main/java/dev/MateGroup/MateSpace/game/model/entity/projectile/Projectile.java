@@ -1,0 +1,43 @@
+package dev.MateGroup.MateSpace.game.model.entity.projectile;
+
+import android.graphics.Path;
+
+import dev.MateGroup.MateSpace.game.model.entity.Entity;
+
+public class Projectile extends Entity
+{
+	/*╔════════════════════════╗*/
+	/*║   Attributs            ║*/
+	/*╚════════════════════════╝*/
+	private ProjectileType projectileType;
+	private int            degat;
+
+	/*╔════════════════════════╗*/
+	/*║   Constructeur         ║*/
+	/*╚════════════════════════╝*/
+	public Projectile( int degat, float posX, float posY, float size, ProjectileType projectileType )
+	{
+		super(posX, posY, size);
+		this.degat          = degat;
+		this.projectileType = projectileType;
+	}
+
+	public Projectile(float posX, float posY)
+	{
+		this( 15, posX, posY, 10f, ProjectileType.DEFAULT );
+	}
+
+	/*╔════════════════════════╗*/
+	/*║   Accesseurs/Setters   ║*/
+	/*╚════════════════════════╝*/
+	public synchronized int            getDegat         () { return this.degat;          }
+	public synchronized ProjectileType getProjectileType() { return this.projectileType; }
+
+	public void           setDegat (int degat) { this.degat = degat; }
+
+	/*╔════════════════════════╗*/
+	/*║   Abstract méthodes    ║*/
+	/*╚════════════════════════╝*/
+	public Path getPath () { return this.projectileType.createPath   ( this.posX, this.posY, this.size       ); }
+
+}

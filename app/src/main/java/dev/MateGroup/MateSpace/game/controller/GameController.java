@@ -1,10 +1,12 @@
 package dev.MateGroup.MateSpace.game.controller;
 
 import android.content.Context;
+
+import dev.MateGroup.MateSpace.activities.GameActivity;
 import dev.MateGroup.MateSpace.game.model.Model;
-import dev.MateGroup.MateSpace.game.model.entity.Enemie;
-import dev.MateGroup.MateSpace.game.model.entity.Projectile;
-import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
+import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
+import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
+import dev.MateGroup.MateSpace.game.model.entity.spaceship.Spaceship;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadEnemies;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadGame;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadProjectile;
@@ -21,15 +23,14 @@ public class GameController
 	private Model            model;
 	private ThreadGame       threadGame;
 	private ThreadProjectile threadProjectile;
-
 	private ThreadEnemies    threadEnemies;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public GameController( Context context )
+	public GameController( Context  context )
 	{
-		this.model            = new Model( );
+		this.model            = new Model( (GameActivity) context );
 		this.view             = new View             ( context , this );
 		this.threadGame       = new ThreadGame       ( this           );
 		this.threadProjectile = new ThreadProjectile ( this           );
@@ -41,7 +42,7 @@ public class GameController
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
 	public View             getView          () { return this.view;                           }
-	public List<Enemie>     getLstEnemies    () { return this.model.getLstEnemies    ();      }
+	public List<Enemy     > getLstEnemies() { return this.model.getLstEnemies    ();      }
 	public List<Projectile> getLstProjectiles() { return this.model.getLstProjectiles();      }
 	public Spaceship        getSpaceship     () { return this.model.getSpaceship     ();      }
 	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
@@ -59,11 +60,10 @@ public class GameController
 	}
 	public void bougerSpaceship( float x, float y ) { this.model.bougerSpaceship(x, y); }
 	public void setScreenDimensions(int width, int height) { this.model.setScreenDimensions(width, height); }
-	public void createEnemies() { this.model.createEnemies(); }
 
-	public void maj ()
+	public void maj()
 	{
-		this.model.maj         ();
+		this.model.maj ();
 		this.view .invalidate  ();
 	}
 	public void majIhm  () { this.view.invalidate (); }

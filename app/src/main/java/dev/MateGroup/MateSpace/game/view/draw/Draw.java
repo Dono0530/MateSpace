@@ -3,11 +3,10 @@ package dev.MateGroup.MateSpace.game.view.draw;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
-import dev.MateGroup.MateSpace.game.model.entity.Enemie;
-import dev.MateGroup.MateSpace.game.model.entity.Projectile;
+import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
+import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
 
 public class Draw
 {
@@ -17,8 +16,6 @@ public class Draw
 	private static final int   COLOR_PROJECTILE = Color.YELLOW;
 	private static final int   COLOR_ENEMY      = Color.RED;
 	private static final int   COLOR_SPACESHIP  = Color.BLUE;
-	private static final float SIZE_SPACESHIP   = 120f;
-	private static final float SIZE_PROJECTILE  = 10f;
 
 
 
@@ -42,24 +39,20 @@ public class Draw
 	/*╚════════════════════════╝*/
 	public void drawProjectiles( Canvas canvas )
 	{
-		this.paint.setColor(Color.YELLOW    );
-		this.paint.setStyle(Paint.Style.FILL);
+		this.paint.setColor(Draw.COLOR_PROJECTILE);
+		this.paint.setStyle(Paint.Style.FILL     );
 
-		float posX, posY;
-		for ( Projectile p : this.ctrl.getLstProjectiles() )
+		for ( Projectile p : this.ctrl.getLstProjectiles () )
 		{
-			posY = p.getPosY();
-			posX = p.getPosX();
-
-			canvas.drawCircle(posX, posY, Draw.SIZE_PROJECTILE, this.paint);
+			canvas.drawPath(p.getPath(), this.paint);
 		}
 	}
 
 	public void drawEnemies( Canvas canvas )
 	{
-		this.paint.setColor(Color.RED);
+		this.paint.setColor(Draw.COLOR_ENEMY);
 
-		for ( Enemie e : this.ctrl.getLstEnemies () )
+		for ( Enemy e : this.ctrl.getLstEnemies () )
 		{
 			canvas.drawPath(e.getPath(), this.paint);
 		}
@@ -67,20 +60,8 @@ public class Draw
 
 	public void drawSpaceship( Canvas canvas)
 	{
-		paint.setColor (Color.BLUE);
-		float sx   = this.ctrl.getSpaceship().getPosX();
-		float sy   = this.ctrl.getSpaceship().getPosY();
-		float size = 120f;
-		Path ship = new Path();
-		ship.moveTo(sx, sy - size);                // pointe haute
-		ship.lineTo(sx - size / 2f, sy + size); // bas gauche
-		ship.lineTo(sx + size / 2f, sy + size); // bas droite
-		ship.close();
-		canvas.drawPath(ship, paint);
-
-		// Réacteur du vaisseau (cercle orange)
-		paint.setColor(Color.parseColor("#FF6600"));
-		canvas.drawCircle(sx, sy + size, 12f, paint);
+		paint.setColor (Draw.COLOR_SPACESHIP);
+		canvas.drawPath(this.ctrl.getSpaceship().getPath(), this.paint);
 	}
 
 }

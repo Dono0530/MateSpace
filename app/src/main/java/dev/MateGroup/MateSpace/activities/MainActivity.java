@@ -6,6 +6,7 @@ import android.util.DisplayMetrics;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import dev.MateGroup.MateSpace.R;
 import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.model.Model;
 import dev.MateGroup.MateSpace.game.view.View;
@@ -17,16 +18,7 @@ public class MainActivity extends AppCompatActivity
 	protected void onCreate( Bundle savedInstanceState )
 	{
 		super.onCreate(savedInstanceState);
-		EdgeToEdge.enable(this);
-
-		DisplayMetrics metrics = new DisplayMetrics();
-		getWindowManager().getDefaultDisplay().getMetrics(metrics);
-		float w = metrics.widthPixels;
-		float h = metrics.heightPixels;
-
-
-		GameController gameController = new GameController(this);
-		setContentView(gameController.getView());
+		setContentView(R.layout.activity_main);
 	}
 
 }

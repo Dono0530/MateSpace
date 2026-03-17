@@ -3,6 +3,7 @@ package dev.MateGroup.MateSpace.game.view;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.view.MotionEvent;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
@@ -25,9 +26,14 @@ public class View extends android.view.View
 		super(context);
 		this.ctlr         = ctlr;
 		this.draw         = new Draw ( ctlr );
-		this.inputManager = new InputManager( ctlr );
+		this.inputManager = new InputManager( ctlr, context );
 
 	}
+
+	/*---------------------------*/
+	/*       Getters             */
+	/*---------------------------*/
+	public InputManager getInputManager() { return this.inputManager; }
 
 	/*---------------------------*/
 	/*         Méthodes          */
@@ -37,6 +43,7 @@ public class View extends android.view.View
 	{
 		super.onSizeChanged(width, height, oldw, oldh);
 
+		this.ctlr.setScreenDimensions(width, height);
 		this.ctlr.getSpaceship().setPosX(width / 2f);
 		this.ctlr.getSpaceship().setPosY(height - 375f);
 	}
@@ -53,13 +60,23 @@ public class View extends android.view.View
 	}
 
 	@Override
-	public boolean onTouchEvent( android.view.MotionEvent event )
+	public boolean onTouchEvent( MotionEvent event )
 	{
 		float x = event.getX();
 		float y = event.getY();
-		this.inputManager.updatePosition(x, y);
 
-		//this.invalidate();
+		switch ( event.getAction() )
+		{
+			case MotionEvent.ACTION_DOWN:
+				this.inputManager.onTouchDown(x, y);
+				break;
+			case MotionEvent.ACTION_MOVE:
+				this.inputManager.onTouchMove(x, y);
+				break;
+			case MotionEvent.ACTION_UP:
+			case MotionEvent.ACTION_CANCEL:
+				break;
+		}
 		return true;
 	}
 }

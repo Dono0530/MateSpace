@@ -1,0 +1,35 @@
+package dev.MateGroup.MateSpace.game.model.thread;
+
+import dev.MateGroup.MateSpace.game.controller.GameController;
+
+public class ThreadProjectile extends Thread
+{
+	public static final long  FPS        = 7;
+	private static final long DUREE_TICK =  1000 / FPS;
+
+	private GameController     ctrl;
+	private boolean            estLancee;
+
+	public ThreadProjectile ( GameController ctrl )
+	{
+		this.ctrl      = ctrl;
+		this.estLancee = true;
+	}
+
+	public void run()
+	{
+		long lastTime = System.currentTimeMillis();
+
+		while (estLancee)
+		{
+			long currentTime = System.currentTimeMillis();
+
+			if (currentTime - lastTime >= DUREE_TICK)
+			{
+				lastTime = currentTime;
+
+				this.ctrl.majModel();
+			}
+		}
+	}
+}

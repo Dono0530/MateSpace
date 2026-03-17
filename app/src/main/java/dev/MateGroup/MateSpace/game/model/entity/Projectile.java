@@ -14,11 +14,10 @@ public class Projectile
 	/*---------------------------*/
 	/* Constructeurs             */
 	/*---------------------------*/
-	public Projectile(int pv, float posY, float posX)
+	public Projectile(float posX, float posY)
 	{
-		this.degat = pv;
-		this.posY  = posY;
 		this.posX  = posX;
+		this.posY  = posY;
 	}
 
 	public Projectile()

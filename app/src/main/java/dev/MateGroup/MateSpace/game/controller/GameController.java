@@ -5,6 +5,7 @@ import dev.MateGroup.MateSpace.game.model.Model;
 import dev.MateGroup.MateSpace.game.model.entity.Enemie;
 import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 import dev.MateGroup.MateSpace.game.model.entity.Spaceship;
+import dev.MateGroup.MateSpace.game.model.thread.ThreadGame;
 import dev.MateGroup.MateSpace.game.view.View;
 
 import java.util.List;
@@ -14,41 +15,31 @@ public class GameController
 	/*╔════════════════════════╗*/
 	/*║       Attribut         ║*/
 	/*╚════════════════════════╝*/
-	private View  view;
-	private Model model;
+	private View       view;
+	private Model      model;
+	private ThreadGame threadGame;
 
 	/*╔════════════════════════╗*/
 	/*║     Controlleur        ║*/
 	/*╚════════════════════════╝*/
 	public GameController( Context context )
 	{
-
-		this.model = new Model( );
-		this.view  = new View( context , this );
+		this.model      = new Model( );
+		this.view       = new View       ( context , this );
+		this.threadGame = new ThreadGame ( this           );
 	}
 
 	/*╔════════════════════════╗*/
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
-	public View getView()
-	{
-		return view;
-	}
+	public View             getView          () { return this.view;                      }
+	public List<Enemie>     getLstEnemies    () { return this.model.getLstEnemies    (); }
+	public List<Projectile> getLstProjectiles() { return this.model.getLstProjectiles(); }
+	public Spaceship        getSpaceship     () { return this.model.getSpaceship     (); }
 
-	public List<Enemie> getLstEnemies()
-	{
-		return this.model.getLstEnemies();
-	}
-
-	public List<Projectile> getLstProjectiles()
-	{
-		return this.model.getLstProjectiles();
-	}
-
-	public Spaceship getSpaceship()
-	{
-		return this.model.getSpaceship();
-	}
-
-
+	/*╔════════════════════════╗*/
+	/*║   Méthodes             ║*/
+	/*╚════════════════════════╝*/
+	public void gameBoucle() { this.threadGame.start (); }
+	public void maj       () { this.view.invalidate  (); }
 }

@@ -24,8 +24,8 @@ public class Spaceship
 	public Spaceship()
 	{
 		this.pv   = 100;
-		this.posX = 0;
-		this.posY = 0;
+		this.posX = 500;
+		this.posY = 500;
 	}
 
 	/*---------------------------*/

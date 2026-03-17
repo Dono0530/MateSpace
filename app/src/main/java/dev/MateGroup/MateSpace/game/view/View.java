@@ -3,13 +3,8 @@ package dev.MateGroup.MateSpace.game.view;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
-import dev.MateGroup.MateSpace.game.model.Model;
-import dev.MateGroup.MateSpace.game.model.entity.Enemie;
-import dev.MateGroup.MateSpace.game.model.entity.Projectile;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
 
 public class View extends android.view.View
@@ -18,7 +13,7 @@ public class View extends android.view.View
 	/*         Attributs         */
 	/*---------------------------*/
 	private GameController ctlr;
-	private Draw draw;
+	private Draw           draw;
 
 	/*---------------------------*/
 	/*       Constructeur        */
@@ -33,6 +28,15 @@ public class View extends android.view.View
 	/*---------------------------*/
 	/*         Méthodes          */
 	/*---------------------------*/
+	@Override
+	protected void onSizeChanged(int width, int height, int oldw, int oldh)
+	{
+		super.onSizeChanged(width, height, oldw, oldh);
+
+		this.ctlr.getSpaceship().setPosX(width / 2f);
+		this.ctlr.getSpaceship().setPosY(height - 150);
+	}
+
 	@Override
 	protected void onDraw( Canvas canvas )
 	{

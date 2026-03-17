@@ -82,7 +82,7 @@ public class Model
 	public void createEnemies()
 	{
 		float randomX = (float) (Math.random() * this.screenWidth);
-		this.lstEnemies.add( new Enemie(30, randomX, -100f));
+		this.lstEnemies.add( new Enemie(30, -100f, randomX));
 	}
 	public void bougerSpaceship( float x, float y )
 	{

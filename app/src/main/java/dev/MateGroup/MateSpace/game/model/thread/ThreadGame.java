@@ -36,7 +36,7 @@ public class ThreadGame extends Thread
 			{
 				lastTime = currentTime;
 
-				this.ctrl.maj();
+				this.ctrl.majIhm();
 			}
 		}
 	}

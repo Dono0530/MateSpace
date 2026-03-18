@@ -6,42 +6,37 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.R;
 
-
 public class MainActivity extends AppCompatActivity
 {
 	@Override
-	protected void onCreate( Bundle savedInstanceState )
+	protected void onCreate(Bundle savedInstanceState)
 	{
-		super     .onCreate      ( savedInstanceState       );
-		this      .setContentView( R.layout.activity_main   );
+		super.onCreate(savedInstanceState);
+		this.setContentView(R.layout.activity_main);
 
-		Button btnPlay       = findViewById( R.id.btnPlay       );
-		Button btnTuto       = findViewById( R.id.btnTuto       );
-		Button btnScoreBoard = findViewById( R.id.btnScoreBoard );
-		Button btnSettings   = findViewById( R.id.btnSettings   );
-		Button btnExit       = findViewById( R.id.btnExit       );
+		Button btnPlay       = findViewById(R.id.btnPlay);
+		Button btnTuto       = findViewById(R.id.btnTuto);
+		Button btnScoreBoard = findViewById(R.id.btnScoreBoard);
+		Button btnSettings   = findViewById(R.id.btnSettings);
+		Button btnExit       = findViewById(R.id.btnExit);
 
-		btnPlay.setOnClickListener( event -> {
-			Intent intent = new Intent( MainActivity.this, GameActivity.class);
+		btnPlay.setOnClickListener(event -> {
+			Intent intent = new Intent(MainActivity.this, GameActivity.class);
 			startActivity(intent);
 		});
 
-		btnTuto.setOnClickListener( event -> {
-			Intent intent = new Intent( MainActivity.this, GameActivity.class);
+		btnTuto.setOnClickListener(event -> {
+			Intent intent = new Intent(MainActivity.this, GameActivity.class);
 			intent.putExtra("isTutorial", true);
 			startActivity(intent);
 		});
-		btnScoreBoard.setOnClickListener( event -> {/*
-			Intent intent = new Intent( MainActivity.this, ScoreBoardActivity.class);
-			startActivity(intent);*/
-		});
-		btnSettings.setOnClickListener( event -> {
-			Intent intent = new Intent( MainActivity.this, SettingsActivity.class);
+
+		btnSettings.setOnClickListener(event -> {
+			Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
 			startActivity(intent);
 		});
 
-		btnExit.setOnClickListener( event -> this.finish() );
-
+		btnExit.setOnClickListener(event -> this.finish());
 	}
-
 }
+

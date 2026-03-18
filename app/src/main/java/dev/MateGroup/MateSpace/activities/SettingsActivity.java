@@ -11,56 +11,54 @@ import dev.MateGroup.MateSpace.settings.Settings;
 
 public class SettingsActivity extends AppCompatActivity
 {
-
 	private RadioButton radioMouv1;
 	private RadioButton radioMouv2;
-
 	private SeekBar seekBarFPS;
-
 	private TextView txtViewFPSMax;
-
 	private Button btnRetour;
 
 	@Override
-	protected void onCreate( Bundle savedInstanceState )
+	protected void onCreate(Bundle savedInstanceState)
 	{
-		super.onCreate( savedInstanceState );
-		setContentView( R.layout.activity_settings );
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.activity_settings);
 
-		this.radioMouv1    = findViewById( R.id.RadioMouv1 );
-		this.radioMouv2    = findViewById( R.id.RadioMouv2 );
-		this.seekBarFPS    = findViewById( R.id.SeekBarFPS );
-		this.txtViewFPSMax = findViewById( R.id.FPSMax     );
-		this.btnRetour     = findViewById( R.id.btnRetour  );
+		this.radioMouv1    = findViewById(R.id.RadioMouv1);
+		this.radioMouv2    = findViewById(R.id.RadioMouv2);
+		this.seekBarFPS    = findViewById(R.id.SeekBarFPS);
+		this.txtViewFPSMax = findViewById(R.id.FPSMax);
+		this.btnRetour     = findViewById(R.id.btnRetour);
 
-		if (! Settings.getUtiliserGyro() )
+		if (!Settings.getUtiliserGyro())
 		{
-			this.radioMouv1.setChecked( true );
+			this.radioMouv1.setChecked(true);
 		}
 		else
 		{
-			this.radioMouv2.setChecked( true );
+			this.radioMouv2.setChecked(true);
 		}
 
-		this.seekBarFPS.setProgress( Settings.getFPS() );
-		txtViewFPSMax.setText( getString( R.string.CategFPS, Settings.getFPS() ) );
+		this.seekBarFPS.setProgress(Settings.getFPS());
+		txtViewFPSMax.setText(getString(R.string.CategFPS, Settings.getFPS()));
 
+		this.radioMouv1.setOnClickListener(v -> Settings.setUtiliserGyro(false));
+		this.radioMouv2.setOnClickListener(v -> Settings.setUtiliserGyro(true));
+		this.btnRetour.setOnClickListener(v -> this.finish());
 
-		this.radioMouv1.setOnClickListener( v -> Settings.setUtiliserGyro( false ) );
-		this.radioMouv2.setOnClickListener( v -> Settings.setUtiliserGyro( true  ) );
-		this.btnRetour .setOnClickListener( v -> this.finish() );
-
-		this.seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener() {
+		this.seekBarFPS.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
+		{
 			@Override
-			public void onProgressChanged( SeekBar seekBar, int progress, boolean fromUser ) {
-				txtViewFPSMax.setText( getString( R.string.CategFPS, progress ) );
-				Settings.setFPS( progress );
+			public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser)
+			{
+				txtViewFPSMax.setText(getString(R.string.CategFPS, progress));
+				Settings.setFPS(progress);
 			}
-			@Override
-			public void onStartTrackingTouch( SeekBar seekBar ) {}
 
 			@Override
-			public void onStopTrackingTouch( SeekBar seekBar ) {}
-		} );
+			public void onStartTrackingTouch(SeekBar seekBar) {}
+
+			@Override
+			public void onStopTrackingTouch(SeekBar seekBar) {}
+		});
 	}
 }

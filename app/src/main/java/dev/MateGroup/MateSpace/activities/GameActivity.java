@@ -32,12 +32,12 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 		if ( this.estTutoriel )
 		{
 			this.tutoController = new TutoController(this);
-			super.setContentView(this.tutoController.getView());
+			super.setContentView((View) this.tutoController.getView());
 		}
 		else
 		{
 			this.gameController = new GameController(this);
-			super.setContentView(this.gameController.getView());
+			super.setContentView((View) this.gameController.getView());
 		}
 
 		super.onCreate(savedInstanceState);
@@ -58,11 +58,11 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	protected void onPause()
 	{
 		super.onPause();
-		if ( this.estTutoriel && this.tutoController != null )
+		if (this.estTutoriel && this.tutoController != null)
 		{
 			this.tutoController.getView().getInputManager().liberer();
 		}
-		else if ( this.gameController != null )
+		else if (this.gameController != null)
 		{
 			this.gameController.getView().getInputManager().liberer();
 		}
@@ -100,13 +100,13 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	@Override
 	public void stopActivity()
 	{
-		if ( this.estTutoriel && this.tutoController != null )
+		if (this.estTutoriel && this.tutoController != null)
 		{
 			this.tutoController.stop();
 			this.tutoController.setGameOver(true);
 			this.tutoController.getView().invalidate();
 		}
-		else if ( this.gameController != null )
+		else if (this.gameController != null)
 		{
 			this.gameController.stop();
 			this.gameController.setGameOver(true);

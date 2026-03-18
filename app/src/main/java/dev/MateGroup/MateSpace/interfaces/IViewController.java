@@ -8,14 +8,14 @@ import java.util.List;
 
 public interface IViewController
 {
-	public List<Enemy     > getLstEnemies();
-	public List<Projectile> getLstProjectiles();
-	public Spaceship        getSpaceship();
-	public boolean          estGameOver();
-	public int              getScore();
-	public int              getScreenWidth();
-	public int              getScreenHeight();
-	public Context          getContext();
-	public void             setScreenDimensions(int width, int height);
+	List<Enemy> getLstEnemies();
+	List<Projectile> getLstProjectiles();
+	Spaceship getSpaceship();
+	boolean estGameOver();
+	int getScore();
+	int getScreenWidth();
+	int getScreenHeight();
+	Context getContext();
+	void setScreenDimensions(int width, int height);
 }
 

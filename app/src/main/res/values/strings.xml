@@ -3,9 +3,11 @@
     <string name="btnPlay">Nouvelle Partie</string>
     <string name="btnTuto">Tutoriel</string>
     <string name="btnScoreBoard">Statistiques</string>
-    <string name="btnSettings">Paramètre</string>
+    <string name="btnSettings">Paramètres</string>
     <string name="CategMouvements">Mouvements</string>
     <string name="RadioMouv1">Manuel</string>
     <string name="RadioMouv2">Vecteur</string>
-    <string name="CategFPS">FPS</string>
+    <string name="CategFPS" translatable="false">FPS max : %1$d</string>
+    <string name="CategTheme">Thèmes</string>
+    <string name="soon">à venir…</string>
 </resources>

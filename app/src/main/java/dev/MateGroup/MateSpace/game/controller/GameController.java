@@ -11,7 +11,6 @@ import dev.MateGroup.MateSpace.game.model.thread.ThreadEnemies;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadGame;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadMouvement;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadProjectile;
-import dev.MateGroup.MateSpace.game.model.ui.GameUI;
 import dev.MateGroup.MateSpace.game.view.View;
 
 import java.util.List;
@@ -51,9 +50,9 @@ public class GameController
 	public Spaceship        getSpaceship     () { return this.model.getSpaceship     ();      }
 	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
 	public float            getSpaceshipY    () { return this.model.getSpaceship().getPosY(); }
-	public double           getScreenWidth   () { return this.model.getScreenWidth();         }
+	public int              getScreenWidth   () { return this.model.getScreenWidth();         }
 	public int              getScreenHeight  () { return this.model.getScreenHeight();        }
-	public GameUI           getGameUI        () { return this.model.getGameUI();              }
+	public int              getScore         () { return this.model.getScore();               }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/
@@ -80,6 +79,5 @@ public class GameController
 		this.threadEnemies   .interrupt();
 		this.threadMouvement .interrupt();
 	}
-
 
 }

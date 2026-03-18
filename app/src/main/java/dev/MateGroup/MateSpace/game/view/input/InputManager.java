@@ -15,7 +15,7 @@ public class InputManager implements SensorEventListener
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
 	private GameController ctlr;
-	private boolean        utiliserGyro = true;
+	private boolean        utiliserGyro;
 	private SensorManager  sensorManager;
 
 	// Swipe
@@ -88,7 +88,7 @@ public class InputManager implements SensorEventListener
 	/*╚════════════════════════╝*/
 	private float limiterPositionX( float x )
 	{
-		return Math.max( InputManager.VAISSEAU_RAYON, Math.min( x, (float) this.ctlr.getScreenWidth() - InputManager.VAISSEAU_RAYON ) );
+		return Math.max( InputManager.VAISSEAU_RAYON, Math.min( x, this.ctlr.getScreenWidth() - InputManager.VAISSEAU_RAYON ) );
 	}
 
 

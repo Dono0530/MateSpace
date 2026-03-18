@@ -106,4 +106,31 @@
 
     </LinearLayout>
 
+    <LinearLayout
+            android:background="@drawable/border_linear_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_gravity="bottom"
+            android:layout_marginHorizontal="20dp">
+
+        <Button
+                android:layout_margin="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/btnExit"
+                android:text="@string/btnExit"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/btnText"
+                android:shadowColor="@color/AppName"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="8"
+                android:backgroundTint="@color/button_background_tint"
+                android:elevation="6dp" />
+
+    </LinearLayout>
+
 </FrameLayout>

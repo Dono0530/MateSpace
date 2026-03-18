@@ -114,6 +114,7 @@
             <SeekBar android:layout_width="match_parent"
                      android:layout_height="wrap_content"
                      android:id="@+id/SeekBarFPS"
+                     android:splitTrack="false"
                      android:max="120"
                      android:min="30"
                      android:progress="10"
@@ -121,39 +122,47 @@
                      android:thumb="@drawable/seekbar_thumb"
             />
 
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:baselineAligned="false"
-                          android:weightSum="3">
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-                <TextView android:layout_width="0dp"
-                          android:layout_weight="1"
-                          android:layout_height="wrap_content"
-                          android:text="30"
-                          android:gravity="start"
-                          android:textColor="#00D4FF"
-                          android:textSize="12sp"
-                          android:textStyle="bold"/>
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="30"
+                        android:textColor="#00D4FF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
 
-                <TextView android:layout_width="0dp"
-                          android:layout_weight="1"
-                          android:layout_height="wrap_content"
-                          android:text="60"
-                          android:gravity="center"
-                          android:textColor="#00D4FF"
-                          android:textSize="12sp"
-                          android:textStyle="bold"/>
+                <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
 
-                <TextView android:layout_width="0dp"
-                          android:layout_weight="1"
-                          android:layout_height="wrap_content"
-                          android:text="120"
-                          android:gravity="end"
-                          android:textColor="#00D4FF"
-                          android:textSize="12sp"
-                          android:textStyle="bold"/>
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="60"
+                        android:gravity="center"
+                        android:textColor="#00D4FF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+
+                <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="2" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="120"
+                        android:textColor="#00D4FF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
             </LinearLayout>
+
         </LinearLayout>
 
         <LinearLayout
@@ -183,6 +192,33 @@
                       android:layout_marginTop="10dp"/>
 
         </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+            android:background="@drawable/border_linear_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_gravity="bottom"
+            android:layout_marginHorizontal="20dp">
+
+        <Button
+                android:layout_margin="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/btnRetour"
+                android:text="@string/btnRetour"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/btnText"
+                android:shadowColor="@color/AppName"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="8"
+                android:backgroundTint="@color/button_background_tint"
+                android:elevation="6dp" />
+
     </LinearLayout>
 
 </FrameLayout>

@@ -7,7 +7,6 @@ import android.view.MotionEvent;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
-import dev.MateGroup.MateSpace.game.view.draw.DrawUI;
 import dev.MateGroup.MateSpace.game.view.input.InputManager;
 
 public class View extends android.view.View
@@ -18,7 +17,6 @@ public class View extends android.view.View
 	private GameController ctlr;
 	private InputManager   inputManager;
 	private Draw           draw;
-	private DrawUI         drawUI;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
@@ -28,7 +26,6 @@ public class View extends android.view.View
 		super(context);
 		this.ctlr         = ctlr;
 		this.draw         = new Draw ( ctlr );
-		this.drawUI       = new DrawUI ( ctlr );
 		this.inputManager = new InputManager( ctlr, context );
 	}
 
@@ -59,7 +56,7 @@ public class View extends android.view.View
 		this.draw.drawProjectiles( canvas );
 		this.draw.drawEnemies    ( canvas );
 		this.draw.drawSpaceship  ( canvas );
-		this.drawUI.drawGameUI   ( canvas );
+		this.draw.drawScore      ( canvas );
 	}
 
 	@Override

@@ -58,6 +58,7 @@ public class GameController
 	public boolean          estGameOver      () { return this.estGameOver;                    }
 	public void             setGameOver      ( boolean b ) { this.estGameOver = b;            }
 	public int              getScore         () { return this.model.getScore();               }
+	public Context          getContext       () { return this.view.getContext();              }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/

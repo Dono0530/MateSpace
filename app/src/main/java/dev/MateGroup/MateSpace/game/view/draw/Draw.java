@@ -22,8 +22,8 @@ public class Draw
 	/*╚════════════════════════╝*/
 	public Draw(GameController ctrl)
 	{
-		this.ctrl  = ctrl;
-		this.paint = new Paint();
+		this.ctrl    = ctrl;
+		this.paint   = new Paint();
 	}
 
 	/*╔════════════════════════╗*/
@@ -73,7 +73,7 @@ public class Draw
 		this.paint.setColor(Color.WHITE);
 		this.paint.setTextSize(100f);
 
-		String gameOver  = "GAME OVER";
+		String gameOver  = this.ctrl.getContext().getString( dev.MateGroup.MateSpace.R.string.gameOver );
 		float  textWidth = this.paint.measureText(gameOver);
 		float  x         = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
 		float  y         = (float) this.ctrl.getScreenHeight() / 2f;

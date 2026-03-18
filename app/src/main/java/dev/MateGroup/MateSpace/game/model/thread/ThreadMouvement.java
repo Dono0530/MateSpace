@@ -28,7 +28,7 @@ public class ThreadMouvement extends Thread
 	{
 		long lastTime = System.currentTimeMillis();
 
-		while (estLancee)
+		while (estLancee && !isInterrupted())
 		{
 			long currentTime = System.currentTimeMillis();
 

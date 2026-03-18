@@ -30,9 +30,7 @@ public class Model
 		this.iGameActivity  = iGameActivity;
 		this.lstEnemies     = new CopyOnWriteArrayList<Enemy     >();
 		this.lstProjectiles = new CopyOnWriteArrayList<Projectile>();
-		this.spaceship      = new Spaceship( 100, 100, 300 );
-
-		this.utiliserGyro   = false;
+		this.spaceship      = new Spaceship( 0, 100, 300 );
 	}
 
 	/*╔════════════════════════╗*/
@@ -101,12 +99,10 @@ public class Model
 	public List<Enemy     > getLstEnemies    () { return this.lstEnemies;     }
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
-	public boolean          utiliserGyro     () { return this.utiliserGyro;   }
 	public int              getScreenWidth   () { return this.screenWidth;    }
 	public int              getScreenHeight  () { return this.screenHeight;   }
 
 	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
-	public void    setUtiliserGyro    (boolean          utiliserGyro  ) { this.utiliserGyro   = utiliserGyro;                      }
 	public void    setLstProjectiles  (List<Projectile> lstProjectiles) { this.lstProjectiles = lstProjectiles;                    }
 	public void    setLstEnemies      (List<Enemy     > lstEnemies    ) { this.lstEnemies     = lstEnemies;                        }
 	public void    setSpaceship       (Spaceship        spaceship     ) { this.spaceship      = spaceship;   	                   }

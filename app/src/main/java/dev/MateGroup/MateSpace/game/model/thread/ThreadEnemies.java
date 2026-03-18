@@ -28,7 +28,7 @@ public class ThreadEnemies extends Thread
 	{
 		long lastTime = System.currentTimeMillis();
 
-		while (estLancee)
+		while (estLancee && !isInterrupted())
 		{
 			long currentTime = System.currentTimeMillis();
 

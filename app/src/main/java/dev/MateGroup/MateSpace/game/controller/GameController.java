@@ -74,5 +74,8 @@ public class GameController
 		this.threadGame      .interrupt();
 		this.threadProjectile.interrupt();
 		this.threadEnemies   .interrupt();
+		this.threadMouvement .interrupt();
 	}
+
+
 }

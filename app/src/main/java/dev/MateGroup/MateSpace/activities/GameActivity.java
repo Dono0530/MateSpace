@@ -64,6 +64,16 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	public void stopActivity()
 	{
 		super.finish();
-		this.gameController.stop();
 	}
+
+	@Override
+	protected void onDestroy()
+	{
+		if (this.gameController != null)
+		{
+			this.gameController.stop();
+		}
+		super.onDestroy();
+	}
+
 }

@@ -70,7 +70,7 @@ public class Model
 			{
 				this.spaceship.setPv( this.spaceship.getPv() - 20 );
 
-				//this.iGameActivity.stopActivity();
+				this.iGameActivity.stopActivity();
 			}
 		}
 	}

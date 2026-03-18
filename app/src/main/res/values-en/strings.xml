@@ -10,4 +10,6 @@
     <string name="RadioMouv2">Vector</string>
     <string name="CategTheme">Themes</string>
     <string name="soon">Coming soon...</string>
+    <string name="btnRetour">Main Menu</string>
+    <string name="btnExit">Exit</string>
 </resources>

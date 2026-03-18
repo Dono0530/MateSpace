@@ -19,6 +19,7 @@ public class MainActivity extends AppCompatActivity
 		Button btnTuto       = findViewById( R.id.btnTuto       );
 		Button btnScoreBoard = findViewById( R.id.btnScoreBoard );
 		Button btnSettings   = findViewById( R.id.btnSettings   );
+		Button btnExit       = findViewById( R.id.btnExit       );
 
 		btnPlay.setOnClickListener( event -> {
 			Intent intent = new Intent( MainActivity.this, GameActivity.class);
@@ -37,6 +38,8 @@ public class MainActivity extends AppCompatActivity
 			Intent intent = new Intent( MainActivity.this, SettingsActivity.class);
 			startActivity(intent);
 		});
+
+		btnExit.setOnClickListener( event -> this.finish() );
 
 	}
 

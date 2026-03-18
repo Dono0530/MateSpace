@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/MainBackground"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:weightSum="3">
+
+    <!-- Partie Gauche : Titre et Bouton Retour -->
+    <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+        <!-- Titre -->
+        <LinearLayout
+                android:background="@drawable/border_linear_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingVertical="15dp"
+                android:layout_marginBottom="10dp">
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btnSettings"
+                    android:textColor="@color/AppName"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- Espace flexible pour pousser le bouton vers le bas -->
+        <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+        <!-- Bouton Retour -->
+        <Button
+                android:id="@+id/btnRetour"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btnRetour"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/btnText"
+                android:shadowColor="@color/AppName"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="8"
+                android:backgroundTint="@color/button_background_tint"
+                android:elevation="6dp" />
+
+    </LinearLayout>
+
+    <!-- Partie Droite : Options défilantes -->
+    <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:fillViewport="true"
+            android:padding="5dp">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="5dp">
+
+            <!-- Conteneur principal des réglages -->
+            <LinearLayout
+                    android:background="@drawable/border_linear_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="15dp">
+
+                <!-- Mouvements -->
+                <LinearLayout
+                        android:background="@drawable/border_linear_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:padding="10dp">
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/CategMouvements"
+                            android:textColor="@color/AppName"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:gravity="center"/>
+
+                    <RadioGroup
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="5dp">
+
+                        <RadioButton
+                                android:id="@+id/RadioMouv1"
+                                style="@style/RadioButtonStyle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/RadioMouv1"
+                                android:textColor="@color/btnText"
+                                android:shadowColor="@color/AppName"
+                                android:shadowDx="0"
+                                android:shadowDy="0"
+                                android:shadowRadius="8"/>
+
+                        <RadioButton
+                                android:id="@+id/RadioMouv2"
+                                style="@style/RadioButtonStyle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/RadioMouv2"
+                                android:textColor="@color/btnText"
+                                android:shadowColor="@color/AppName"
+                                android:shadowDx="0"
+                                android:shadowDy="0"
+                                android:shadowRadius="8"/>
+                    </RadioGroup>
+                </LinearLayout>
+
+                <!-- FPS -->
+                <LinearLayout
+                        android:background="@drawable/border_linear_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:padding="10dp">
+
+                    <TextView
+                            android:id="@+id/FPSMax"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/CategFPS"
+                            android:textColor="@color/AppName"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:gravity="center"/>
+
+                    <SeekBar
+                            android:id="@+id/SeekBarFPS"
+                            android:splitTrack="false"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:max="120"
+                            android:min="30"
+                            android:progress="10"
+                            android:progressDrawable="@drawable/seekbar_progress"
+                            android:thumb="@drawable/seekbar_thumb"
+                            android:layout_marginTop="5dp"/>
+
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="30"
+                                android:textColor="#00D4FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold"/>
+
+                        <View
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="60"
+                                android:gravity="center"
+                                android:textColor="#00D4FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold"/>
+
+                        <View
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="2" />
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="120"
+                                android:textColor="#00D4FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Thème -->
+                <LinearLayout
+                        android:background="@drawable/border_linear_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="10dp">
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/CategTheme"
+                            android:textColor="@color/AppName"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:gravity="center"/>
+
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/soon"
+                            android:textColor="@color/btnText"
+                            android:gravity="center"
+                            android:layout_marginTop="5dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

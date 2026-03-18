@@ -7,7 +7,9 @@
     <string name="CategMouvements">Mouvements</string>
     <string name="RadioMouv1">Manuel</string>
     <string name="RadioMouv2">Vecteur</string>
-    <string name="CategFPS" translatable="false">FPS max : %1$d</string>
+    <string name="CategFPS" translatable="false">FPS Max : %1$d</string>
     <string name="CategTheme">Thèmes</string>
     <string name="soon">à venir…</string>
+    <string name="btnRetour">Menu Principal</string>
+    <string name="btnExit">Quitter</string>
 </resources>

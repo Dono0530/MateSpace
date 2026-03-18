@@ -8,7 +8,6 @@ public class ThreadGame extends Thread
 	/*╔════════════════════════╗*/
 	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
-	private static final long DUREE_TICK =  1000 / Settings.getFPS();
 	private GameController     ctrl;
 	private boolean            estLancee;
 
@@ -32,7 +31,7 @@ public class ThreadGame extends Thread
 		{
 			long currentTime = System.currentTimeMillis();
 
-			if (currentTime - lastTime >= DUREE_TICK)
+			if (currentTime - lastTime >= (1000 / Settings.getFPS()) )
 			{
 				lastTime = currentTime;
 

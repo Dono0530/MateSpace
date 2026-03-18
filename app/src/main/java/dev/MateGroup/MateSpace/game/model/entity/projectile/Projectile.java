@@ -1,5 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.entity.projectile;
 
+import android.graphics.Color;
 import android.graphics.Path;
 
 import dev.MateGroup.MateSpace.game.model.entity.Entity;
@@ -15,16 +16,16 @@ public class Projectile extends Entity
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public Projectile( int degat, float posX, float posY, float size, ProjectileType projectileType )
+	public Projectile( int degat, float posX, float posY, float size, ProjectileType projectileType, int color )
 	{
-		super(posX, posY, size);
+		super(posX, posY, size, color);
 		this.degat          = degat;
 		this.projectileType = projectileType;
 	}
 
 	public Projectile(float posX, float posY)
 	{
-		this( 15, posX, posY, 10f, ProjectileType.DEFAULT );
+		this( 15, posX, posY, 10f, ProjectileType.DEFAULT, Color.YELLOW );
 	}
 
 	/*╔════════════════════════╗*/

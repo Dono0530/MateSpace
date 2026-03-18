@@ -18,8 +18,8 @@ public class Model
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
 
-	private int              screenWidth  = 1080;
-	private int              screenHeight = 1920;
+	private int              screenWidth;
+	private int              screenHeight;
 	private boolean          utiliserGyro;
 
 	/*╔════════════════════════╗*/
@@ -30,7 +30,7 @@ public class Model
 		this.iGameActivity  = iGameActivity;
 		this.lstEnemies     = new CopyOnWriteArrayList<Enemy     >();
 		this.lstProjectiles = new CopyOnWriteArrayList<Projectile>();
-		this.spaceship      = new Spaceship( 0, 100, 300 );
+		this.spaceship      = new Spaceship( 100, 100, 300 );
 
 		this.utiliserGyro   = false;
 	}
@@ -69,7 +69,7 @@ public class Model
 
 		for( Enemy e : this.lstEnemies )
 		{
-			if( this.spaceship.containsPoint( e.getPosX(), e.getPosY() ) )
+			if( this.spaceship.containsPointByPath(e.getPath()) )
 			{
 				this.spaceship.setPv( this.spaceship.getPv() - 20 );
 

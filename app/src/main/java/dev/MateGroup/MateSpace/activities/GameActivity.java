@@ -63,6 +63,6 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	@Override
 	public void stopActivity()
 	{
-		super.onStop();
+		super.finish();
 	}
 }

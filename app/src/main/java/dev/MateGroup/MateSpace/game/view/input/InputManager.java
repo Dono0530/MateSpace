@@ -14,7 +14,7 @@ public class InputManager implements SensorEventListener
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
 	private GameController ctlr;
-	private boolean        utiliserGyro;
+	private boolean        utiliserGyro = true;
 	private SensorManager  sensorManager;
 
 	// Swipe
@@ -22,15 +22,14 @@ public class InputManager implements SensorEventListener
 	private float touchY;
 
 	private static final float SENSIBILITE_GYRO = 12f; // rad/s → px
+	private static final float VAISSEAU_RAYON    = 60f;  // rayon du vaisseau pour les limites
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
 	public InputManager( GameController ctlr, Context context )
 	{
-		this.ctlr         = ctlr;
-		this.utiliserGyro = ctlr.utiliserGyro();
-
+		this.ctlr          = ctlr;
 		this.sensorManager = ( SensorManager ) context.getSystemService(Context.SENSOR_SERVICE);
 
 		if ( this.utiliserGyro && this.sensorManager != null )
@@ -54,7 +53,7 @@ public class InputManager implements SensorEventListener
 	{
 		this.touchX = x;
 		this.touchY = y;
-		if ( !this.utiliserGyro ) { this.ctlr.bougerSpaceship(this.touchX, this.touchY); }
+		if ( !this.utiliserGyro ) { this.ctlr.bougerSpaceship(this.limiterPositionX(x), y); }
 		return true;
 	}
 
@@ -72,7 +71,7 @@ public class InputManager implements SensorEventListener
 		float deltaX = event.values[1] * InputManager.SENSIBILITE_GYRO;
 		float deltaY = event.values[0] * InputManager.SENSIBILITE_GYRO;
 
-		float newX = this.ctlr.getSpaceshipX() + deltaX;
+		float newX = this.limiterPositionX(this.ctlr.getSpaceshipX() + deltaX);
 		float newY = this.ctlr.getSpaceshipY() + deltaY;
 
 		this.ctlr.bougerSpaceship(newX, newY);
@@ -80,6 +79,15 @@ public class InputManager implements SensorEventListener
 
 	@Override
 	public void onAccuracyChanged( Sensor sensor, int accuracy ) {}
+
+	/*╔════════════════════════╗*/
+	/*║   Limitation positions ║*/
+	/*╚════════════════════════╝*/
+	private float limiterPositionX( float x )
+	{
+		return Math.max( InputManager.VAISSEAU_RAYON, Math.min( x, this.ctlr.getScreenWidth() - InputManager.VAISSEAU_RAYON ) );
+	}
+
 
 	/*╔════════════════════════╗*/
 	/*║   Libération           ║*/
@@ -94,6 +102,4 @@ public class InputManager implements SensorEventListener
 	/*╚════════════════════════╝*/
 	public float getTouchX()      { return this.touchX;      }
 	public float getTouchY()      { return this.touchY;       }
-	public boolean utiliserGyro() { return this.utiliserGyro; }
-
 }

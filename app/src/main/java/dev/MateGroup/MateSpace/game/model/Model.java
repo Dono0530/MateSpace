@@ -102,6 +102,8 @@ public class Model
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
 	public boolean          utiliserGyro     () { return this.utiliserGyro;   }
+	public int              getScreenWidth   () { return this.screenWidth;    }
+	public int              getScreenHeight  () { return this.screenHeight;   }
 
 	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
 	public void    setUtiliserGyro    (boolean          utiliserGyro  ) { this.utiliserGyro   = utiliserGyro;                      }

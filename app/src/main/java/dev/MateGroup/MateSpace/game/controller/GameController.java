@@ -45,11 +45,12 @@ public class GameController
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
 	public View             getView          () { return this.view;                           }
-	public List<Enemy     > getLstEnemies() { return this.model.getLstEnemies    ();      }
+	public List<Enemy     > getLstEnemies    () { return this.model.getLstEnemies    ();      }
 	public List<Projectile> getLstProjectiles() { return this.model.getLstProjectiles();      }
 	public Spaceship        getSpaceship     () { return this.model.getSpaceship     ();      }
 	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
 	public float            getSpaceshipY    () { return this.model.getSpaceship().getPosY(); }
+	public double           getScreenWidth   () { return this.model.getScreenWidth();         }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/
@@ -76,6 +77,5 @@ public class GameController
 		this.threadEnemies   .interrupt();
 		this.threadMouvement .interrupt();
 	}
-
 
 }

@@ -88,7 +88,7 @@ public class InputManager implements SensorEventListener
 	/*╚════════════════════════╝*/
 	private float limiterPositionX( float x )
 	{
-		return Math.max( InputManager.VAISSEAU_RAYON, Math.min( x, this.ctlr.getScreenWidth() - InputManager.VAISSEAU_RAYON ) );
+		return Math.max( InputManager.VAISSEAU_RAYON, Math.min( x, (float) this.ctlr.getScreenWidth() - InputManager.VAISSEAU_RAYON ) );
 	}
 
 

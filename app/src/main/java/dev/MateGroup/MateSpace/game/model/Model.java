@@ -16,7 +16,7 @@ public class Model
 	/*╔════════════════════════╗*/
 	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
-	private  IGameActivity iGameActivity;
+	private IGameActivity    iGameActivity;
 	private List<Enemy     > lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
@@ -24,17 +24,19 @@ public class Model
 	private int              screenWidth;
 	private int              screenHeight;
 	private boolean          utiliserGyro;
+	private boolean          gameOverDeclenche;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
 	public Model( IGameActivity iGameActivity )
 	{
-		this.iGameActivity  = iGameActivity;
-		this.lstEnemies     = new CopyOnWriteArrayList<Enemy     >();
-		this.lstProjectiles = new CopyOnWriteArrayList<Projectile>();
-		this.spaceship      = new Spaceship( 100, 100, 300 );
-		this.score          = 0;
+		this.iGameActivity     = iGameActivity;
+		this.lstEnemies        = new CopyOnWriteArrayList<Enemy     >();
+		this.lstProjectiles    = new CopyOnWriteArrayList<Projectile>();
+		this.spaceship         = new Spaceship( 100, 100, 300 );
+		this.gameOverDeclenche = false;
+		this.score             = 0;
 	}
 
 	/*╔════════════════════════╗*/
@@ -79,7 +81,11 @@ public class Model
 			{
 				this.spaceship.setPv( this.spaceship.getPv() - 20 );
 
-				this.iGameActivity.stopActivity();
+				if ( this.spaceship.getPv() <= 0 && !this.gameOverDeclenche )
+				{
+					this.gameOverDeclenche = true;
+					this.iGameActivity.stopActivity();
+				}
 			}
 		}
 	}
@@ -120,6 +126,6 @@ public class Model
 	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
 	public void    setLstProjectiles  (List<Projectile> lstProjectiles) { this.lstProjectiles = lstProjectiles;                    }
 	public void    setLstEnemies      (List<Enemy     > lstEnemies    ) { this.lstEnemies     = lstEnemies;                        }
-	public void    setSpaceship       (Spaceship        spaceship     ) { this.spaceship      = spaceship;   	                   }
+	public void    setSpaceship       (Spaceship        spaceship     ) { this.spaceship      = spaceship;                         }
 
 }

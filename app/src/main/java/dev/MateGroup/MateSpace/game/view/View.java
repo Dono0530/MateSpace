@@ -53,6 +53,12 @@ public class View extends android.view.View
 		super.onDraw(canvas);
 		canvas.drawColor(Color.BLACK);
 
+		if ( this.ctlr.estGameOver() )
+		{
+			this.draw.drawGameOver(canvas);
+			return;
+		}
+
 		this.draw.drawProjectiles( canvas );
 		this.draw.drawEnemies    ( canvas );
 		this.draw.drawSpaceship  ( canvas );

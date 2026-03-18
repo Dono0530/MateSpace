@@ -49,7 +49,7 @@ public class Draw
 
 	public void drawSpaceship( Canvas canvas)
 	{
-		paint.setColor(this.ctrl.getSpaceship().getColor());
+		this.paint.setColor(this.ctrl.getSpaceship().getColor());
 		canvas.drawPath(this.ctrl.getSpaceship().getPath(), this.paint);
 	}
 
@@ -66,5 +66,17 @@ public class Draw
 			this.ctrl.getScreenHeight() * 0.10f,
 			paint
 		);
+	}
+
+	public void drawGameOver( Canvas canvas )
+	{
+		this.paint.setColor(Color.WHITE);
+		this.paint.setTextSize(100f);
+
+		String gameOver  = "GAME OVER";
+		float  textWidth = this.paint.measureText(gameOver);
+		float  x         = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
+		float  y         = (float) this.ctrl.getScreenHeight() / 2f;
+		canvas.drawText(gameOver, x, y, this.paint);
 	}
 }

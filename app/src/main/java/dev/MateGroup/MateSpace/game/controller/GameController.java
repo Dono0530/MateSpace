@@ -27,6 +27,8 @@ public class GameController
 	private ThreadEnemies    threadEnemies;
 	private ThreadMouvement  threadMouvement;
 
+	private boolean           estGameOver;
+
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
@@ -38,6 +40,7 @@ public class GameController
 		this.threadProjectile = new ThreadProjectile ( this           );
 		this.threadEnemies    = new ThreadEnemies    ( this           );
 		this.threadMouvement  = new ThreadMouvement  ( this           );
+		this.estGameOver      = false;
 		this.gameBoucle();
 	}
 
@@ -45,13 +48,15 @@ public class GameController
 	/*║   Getters/Setters      ║*/
 	/*╚════════════════════════╝*/
 	public View             getView          () { return this.view;                           }
-	public List<Enemy     > getLstEnemies() { return this.model.getLstEnemies    ();      }
+	public List<Enemy     > getLstEnemies    () { return this.model.getLstEnemies    ();      }
 	public List<Projectile> getLstProjectiles() { return this.model.getLstProjectiles();      }
 	public Spaceship        getSpaceship     () { return this.model.getSpaceship     ();      }
 	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
 	public float            getSpaceshipY    () { return this.model.getSpaceship().getPosY(); }
 	public int              getScreenWidth   () { return this.model.getScreenWidth();         }
 	public int              getScreenHeight  () { return this.model.getScreenHeight();        }
+	public boolean          estGameOver      () { return this.estGameOver;                    }
+	public void             setGameOver      ( boolean b ) { this.estGameOver = b;            }
 	public int              getScore         () { return this.model.getScore();               }
 
 	/*╔════════════════════════╗*/
@@ -67,8 +72,8 @@ public class GameController
 	public void bougerSpaceship( float x, float y ) { this.model.bougerSpaceship(x, y); }
 	public void setScreenDimensions(int width, int height) { this.model.setScreenDimensions(width, height); }
 
-	public void maj               () { this.model.maj (); }
-	public void majIhm            () { this.view.invalidate (); }
+	public void maj               () { this.model.maj             (); }
+	public void majIhm            () { this.view.invalidate       (); }
 	public void majModelProjectile() { this.model.createProjectile(); }
 	public void majModelEnemies   () { this.model.createEnemies   (); }
 

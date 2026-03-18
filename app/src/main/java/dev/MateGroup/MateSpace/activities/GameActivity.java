@@ -80,7 +80,14 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	@Override
 	public void stopActivity()
 	{
-		super.finish();
+		if ( this.gameController != null )
+		{
+			this.gameController.stop();
+			this.gameController.setGameOver( true );
+			this.gameController.getView().invalidate();
+		}
+
+		this.getWindow().getDecorView().postDelayed( () -> super.finish(), 2000 );
 	}
 
 	@Override

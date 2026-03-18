@@ -56,6 +56,7 @@ public class View extends android.view.View
 		this.draw.drawProjectiles( canvas );
 		this.draw.drawEnemies    ( canvas );
 		this.draw.drawSpaceship  ( canvas );
+		this.draw.drawScore      ( canvas );
 	}
 
 	@Override

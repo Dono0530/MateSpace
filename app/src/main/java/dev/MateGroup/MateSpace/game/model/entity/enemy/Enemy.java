@@ -12,26 +12,29 @@ public class Enemy extends Entity
 	/*╚════════════════════════╝*/
 	private EnemyType enemyType;
 	private int       pv       ;
+	private int       score    ;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public Enemy( int pv, float posX, float posY, float size, EnemyType enemyType, int color )
+	public Enemy( int pv, int score, float posX, float posY, float size, EnemyType enemyType, int color )
 	{
 		super(posX, posY, size, color);
 		this.pv        = pv;
+		this.score     = score;
 		this.enemyType = enemyType;
 	}
 
-	public Enemy( int pv, float posY, float posX )
+	public Enemy( int pv, int score, float posY, float posX )
 	{
-		this( pv, posX, posY, 50f, EnemyType.ASTEROIDE, Color.RED );
+		this( pv, score, posX, posY, 50f, EnemyType.ASTEROIDE, Color.RED );
 	}
 
 	/*╔════════════════════════╗*/
 	/*║   Accesseurs/Setters   ║*/
 	/*╚════════════════════════╝*/
-	public synchronized int       getPv       () { return this.pv;       }
+	public synchronized int       getPv       () { return this.pv;        }
+	public synchronized int       getScore    () { return this.score;     }
 	public synchronized EnemyType getEnemyType() { return this.enemyType; }
 
 	public void       setPv       (int pv) { this.pv = pv; }

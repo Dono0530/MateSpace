@@ -35,7 +35,6 @@ public abstract class Entity
 	public synchronized  float getSize () { return this.size ; }
 	public synchronized  int   getColor() { return this.color; }
 
-
 	public synchronized   void setPosX( float posX  ) { this.posX = posX; }
 	public synchronized   void setPosY( float posY  ) { this.posY = posY; }
 

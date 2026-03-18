@@ -3,6 +3,7 @@ package dev.MateGroup.MateSpace.game.view.draw;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Typeface;
 
 import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
@@ -50,5 +51,20 @@ public class Draw
 	{
 		paint.setColor(this.ctrl.getSpaceship().getColor());
 		canvas.drawPath(this.ctrl.getSpaceship().getPath(), this.paint);
+	}
+
+	public void drawScore(Canvas canvas)
+	{
+		Paint paint = new Paint();
+		paint.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+		paint.setTextSize(this.ctrl.getScreenWidth() * 0.07f);
+		paint.setColor(0xFF00FF44);
+		paint.setAntiAlias(true);
+
+		canvas.drawText((this.ctrl.getScore()+""),
+			this.ctrl.getScreenWidth()  * 0.04f,
+			this.ctrl.getScreenHeight() * 0.10f,
+			paint
+		);
 	}
 }

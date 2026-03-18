@@ -15,7 +15,7 @@ public class InputManager implements SensorEventListener
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
 	private GameController ctlr;
-	private boolean        utiliserGyro = true;
+	private boolean        utiliserGyro;
 	private SensorManager  sensorManager;
 
 	// Swipe

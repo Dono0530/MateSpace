@@ -51,6 +51,8 @@ public class GameController
 	public float            getSpaceshipX    () { return this.model.getSpaceship().getPosX(); }
 	public float            getSpaceshipY    () { return this.model.getSpaceship().getPosY(); }
 	public int              getScreenWidth   () { return this.model.getScreenWidth();         }
+	public int              getScreenHeight  () { return this.model.getScreenHeight();        }
+	public int              getScore         () { return this.model.getScore();               }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/

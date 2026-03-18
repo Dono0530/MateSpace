@@ -18,8 +18,9 @@ public class Model
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
 
-	private int              screenWidth  = 1080;
-	private int              screenHeight = 1920;
+	private int              screenWidth;
+	private int              screenHeight;
+	private boolean          utiliserGyro;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
@@ -66,7 +67,7 @@ public class Model
 
 		for( Enemy e : this.lstEnemies )
 		{
-			if( this.spaceship.containsPoint( e.getPosX(), e.getPosY() ) )
+			if( this.spaceship.containsPointByPath(e.getPath()) )
 			{
 				this.spaceship.setPv( this.spaceship.getPv() - 20 );
 
@@ -98,6 +99,8 @@ public class Model
 	public List<Enemy     > getLstEnemies    () { return this.lstEnemies;     }
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
+	public int              getScreenWidth   () { return this.screenWidth;    }
+	public int              getScreenHeight  () { return this.screenHeight;   }
 
 	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
 	public void    setLstProjectiles  (List<Projectile> lstProjectiles) { this.lstProjectiles = lstProjectiles;                    }

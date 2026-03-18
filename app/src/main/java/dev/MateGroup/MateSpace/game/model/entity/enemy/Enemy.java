@@ -1,5 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.entity.enemy;
 
+import android.graphics.Color;
 import android.graphics.Path;
 
 import dev.MateGroup.MateSpace.game.model.entity.Entity;
@@ -15,16 +16,16 @@ public class Enemy extends Entity
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public Enemy( int pv, float posX, float posY, float size, EnemyType enemyType )
+	public Enemy( int pv, float posX, float posY, float size, EnemyType enemyType, int color )
 	{
-		super(posX, posY, size);
+		super(posX, posY, size, color);
 		this.pv        = pv;
 		this.enemyType = enemyType;
 	}
 
 	public Enemy( int pv, float posY, float posX )
 	{
-		this( pv, posX, posY, 50f, EnemyType.ASTEROIDE );
+		this( pv, posX, posY, 50f, EnemyType.ASTEROIDE, Color.RED );
 	}
 
 	/*╔════════════════════════╗*/

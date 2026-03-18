@@ -16,7 +16,7 @@ public enum EnemyType
 			path.lineTo( posX + size / 2f, posY + size );
 			path.close();
 
-			return null;
+			return path;
 		}
 	},
 

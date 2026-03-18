@@ -26,9 +26,10 @@ public class MainActivity extends AppCompatActivity
 			startActivity(intent);
 		});
 
-		btnTuto.setOnClickListener( event -> {/*
-			Intent intent = new Intent( MainActivity.this, TutoActivity.class);
-			startActivity(intent);*/
+		btnTuto.setOnClickListener( event -> {
+			Intent intent = new Intent( MainActivity.this, GameActivity.class);
+			intent.putExtra("isTutorial", true);
+			startActivity(intent);
 		});
 		btnScoreBoard.setOnClickListener( event -> {/*
 			Intent intent = new Intent( MainActivity.this, ScoreBoardActivity.class);

@@ -6,7 +6,6 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.settings.Settings;
 
 public class InputManager implements SensorEventListener
@@ -14,8 +13,8 @@ public class InputManager implements SensorEventListener
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
-	private GameController ctlr;
-	private boolean        utiliserGyro;
+	private dev.MateGroup.MateSpace.interfaces.IInputController ctlr;
+	private boolean                                             utiliserGyro;
 	private SensorManager  sensorManager;
 
 	// Swipe
@@ -28,7 +27,7 @@ public class InputManager implements SensorEventListener
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public InputManager( GameController ctlr, Context context )
+	public InputManager( dev.MateGroup.MateSpace.interfaces.IInputController ctlr, Context context )
 	{
 		this.ctlr         = ctlr;
 		this.utiliserGyro = Settings.getUtiliserGyro();

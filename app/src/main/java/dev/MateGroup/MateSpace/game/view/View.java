@@ -5,7 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.view.MotionEvent;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IInputController;
+import dev.MateGroup.MateSpace.interfaces.IViewController;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
 import dev.MateGroup.MateSpace.game.view.input.InputManager;
 
@@ -14,19 +15,19 @@ public class View extends android.view.View
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
-	private GameController ctlr;
+	private IViewController ctlr;
 	private InputManager   inputManager;
 	private Draw           draw;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public View( Context context, GameController ctlr )
+	public View( Context context, IViewController ctlr )
 	{
 		super(context);
 		this.ctlr         = ctlr;
 		this.draw         = new Draw ( ctlr );
-		this.inputManager = new InputManager( ctlr, context );
+		this.inputManager = new InputManager( (IInputController) ctlr, context );
 	}
 
 	/*╔════════════════════════╗*/

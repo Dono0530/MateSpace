@@ -1,6 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.thread;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IGameController;
 import dev.MateGroup.MateSpace.settings.Settings;
 
 public class ThreadGame extends Thread
@@ -8,13 +8,13 @@ public class ThreadGame extends Thread
 	/*╔════════════════════════╗*/
 	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
-	private GameController     ctrl;
+	private IGameController    ctrl;
 	private boolean            estLancee;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public ThreadGame ( GameController ctrl )
+	public ThreadGame ( IGameController ctrl )
 	{
 		this.ctrl      = ctrl;
 		this.estLancee = true;

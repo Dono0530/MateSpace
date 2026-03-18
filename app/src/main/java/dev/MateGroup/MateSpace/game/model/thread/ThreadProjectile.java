@@ -1,6 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.thread;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IGameController;
 
 public class ThreadProjectile extends Thread
 {
@@ -10,13 +10,13 @@ public class ThreadProjectile extends Thread
 	public static final long  FPS        = 7;
 	private static final long DUREE_TICK =  1000 / FPS;
 
-	private GameController     ctrl;
+	private IGameController    ctrl;
 	private boolean            estLancee;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public ThreadProjectile ( GameController ctrl )
+	public ThreadProjectile ( IGameController ctrl )
 	{
 		this.ctrl      = ctrl;
 		this.estLancee = true;

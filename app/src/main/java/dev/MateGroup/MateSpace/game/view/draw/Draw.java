@@ -5,7 +5,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IViewController;
 import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
 import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
 
@@ -13,14 +13,14 @@ public class Draw
 {
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
-	/*╚════════════════════════╝*///E
-	private GameController ctrl;
-	private Paint          paint;
+	/*╚════════════════════════╝*/
+	private IViewController ctrl;
+	private Paint           paint;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public Draw(GameController ctrl)
+	public Draw(IViewController ctrl)
 	{
 		this.ctrl    = ctrl;
 		this.paint   = new Paint();

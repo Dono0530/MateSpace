@@ -1,6 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.thread;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IGameController;
 
 public class ThreadEnemies extends Thread
 {
@@ -9,13 +9,13 @@ public class ThreadEnemies extends Thread
 	/*╚════════════════════════╝*/
 	public static final long  FPS        = 2;
 	private static final long DUREE_TICK =  1000 / FPS;
-	private GameController     ctrl;
+	private IGameController    ctrl;
 	private boolean            estLancee;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public ThreadEnemies(GameController ctrl)
+	public ThreadEnemies(IGameController ctrl)
 	{
 		this.ctrl      = ctrl;
 		this.estLancee = true;

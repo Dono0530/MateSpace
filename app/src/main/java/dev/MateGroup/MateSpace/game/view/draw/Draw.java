@@ -13,7 +13,7 @@ public class Draw
 {
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
-	/*╚════════════════════════╝*///d
+	/*╚════════════════════════╝*///
 	private GameController ctrl;
 	private Paint          paint;
 

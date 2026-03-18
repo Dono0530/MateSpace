@@ -11,11 +11,10 @@ public enum EnemyType
 		public Path createPath( float posX, float posY, float size )
 		{
 			Path path = new Path();
-			path.moveTo( posX            , posY - size );
-			path.lineTo( posX - size / 2f, posY + size );
-			path.lineTo( posX + size / 2f, posY + size );
+			path.moveTo( posX            , posY + size );
+			path.lineTo( posX - size / 2f, posY - size );
+			path.lineTo( posX + size / 2f, posY - size );
 			path.close();
-
 			return path;
 		}
 	},

@@ -4,6 +4,7 @@ import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
 import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
 import dev.MateGroup.MateSpace.game.model.entity.spaceship.Spaceship;
 import dev.MateGroup.MateSpace.interfaces.IGameActivity;
+import dev.MateGroup.MateSpace.game.model.ui.GameUI;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.List;
@@ -17,6 +18,7 @@ public class Model
 	private List<Enemy     > lstEnemies;
 	private List<Projectile> lstProjectiles;
 	private Spaceship        spaceship;
+	private GameUI           gameUI;
 
 	private int              screenWidth;
 	private int              screenHeight;
@@ -31,6 +33,7 @@ public class Model
 		this.lstEnemies     = new CopyOnWriteArrayList<Enemy     >();
 		this.lstProjectiles = new CopyOnWriteArrayList<Projectile>();
 		this.spaceship      = new Spaceship( 100, 100, 300 );
+		this.gameUI         = new GameUI();
 
 		this.utiliserGyro   = false;
 	}
@@ -101,6 +104,7 @@ public class Model
 	public List<Enemy     > getLstEnemies    () { return this.lstEnemies;     }
 	public List<Projectile> getLstProjectiles() { return this.lstProjectiles; }
 	public Spaceship        getSpaceship     () { return this.spaceship;      }
+	public GameUI           getGameUI        () { return this.gameUI;         }
 	public boolean          utiliserGyro     () { return this.utiliserGyro;   }
 	public int              getScreenWidth   () { return this.screenWidth;    }
 	public int              getScreenHeight  () { return this.screenHeight;   }

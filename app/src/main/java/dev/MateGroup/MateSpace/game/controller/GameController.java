@@ -11,6 +11,7 @@ import dev.MateGroup.MateSpace.game.model.thread.ThreadEnemies;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadGame;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadMouvement;
 import dev.MateGroup.MateSpace.game.model.thread.ThreadProjectile;
+import dev.MateGroup.MateSpace.game.model.ui.GameUI;
 import dev.MateGroup.MateSpace.game.view.View;
 
 import java.util.List;
@@ -53,6 +54,7 @@ public class GameController
 	public boolean          utiliserGyro     () { return this.model.utiliserGyro();           }
 	public int              getScreenWidth   () { return this.model.getScreenWidth();         }
 	public int              getScreenHeight  () { return this.model.getScreenHeight();        }
+	public GameUI           getGameUI        () { return this.model.getGameUI();              }
 
 	/*╔════════════════════════╗*/
 	/*║   Méthodes             ║*/

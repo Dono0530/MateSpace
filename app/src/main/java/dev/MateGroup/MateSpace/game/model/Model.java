@@ -100,9 +100,8 @@ public class Model
 		float spawnEnemy = (float) (Math.random() * 100);
 
 		float shipRadius = this.spaceship.getSize() / 2f;
-		float padding    = Math.max(shipRadius, 50f);
-		float minX       = padding;
-		float maxX       = Math.max(minX, this.screenWidth - padding);
+		float minX       = Math.max(shipRadius, 50f);
+		float maxX       = Math.max(minX, this.screenWidth - minX);
 		float randomX    = minX + (float) (Math.random() * (maxX - minX));
 
 		if      ( this.score < 150 ) this.lstEnemies.add( new Enemy(30, 15, -100f, randomX) );

@@ -25,20 +25,36 @@ public class ThreadProjectile extends Thread
 	/*╔════════════════════════╗*/
 	/*║   Run : Thread         ║*/
 	/*╚════════════════════════╝*/
+	/* Fichier : ThreadGame.java */
 	public void run()
 	{
+		// On calcule le délai cible entre deux frames (ex: 1000ms / 60fps = 16ms)
+		long targetDelay = 1000 / FPS;
 		long lastTime = System.currentTimeMillis();
 
 		while (estLancee && !isInterrupted())
 		{
-			long currentTime = System.currentTimeMillis();
+			long startTime = System.currentTimeMillis();
 
-			if (currentTime - lastTime >= DUREE_TICK)
+			// 1. Exécuter la logique
+			this.ctrl.majModelProjectile();
+
+			// 2. Calculer le temps écoulé pour cette exécution
+			long processTime = System.currentTimeMillis() - startTime;
+
+			// 3. Calculer le temps restant à dormir pour respecter le FPS
+			long timeToSleep = targetDelay - processTime;
+
+			// 4. Si on a fini en avance, on dort le temps restant (C'est ÇA qui sauve le CPU)
+			if (timeToSleep > 0)
 			{
-				lastTime = currentTime;
-
-				this.ctrl.majModelProjectile();
+				try {
+					Thread.sleep(timeToSleep);
+				} catch (InterruptedException e) {
+					this.interrupt();
+				}
 			}
 		}
 	}
+
 }

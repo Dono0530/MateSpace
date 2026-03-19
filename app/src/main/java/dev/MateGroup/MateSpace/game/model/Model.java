@@ -97,8 +97,13 @@ public class Model
 
 	public void createEnemies()
 	{
-		float randomX    = (float) (Math.random() * (this.screenWidth + 30));
 		float spawnEnemy = (float) (Math.random() * 100);
+
+		float shipRadius = this.spaceship.getSize() / 2f;
+		float padding    = Math.max(shipRadius, 50f);
+		float minX       = padding;
+		float maxX       = Math.max(minX, this.screenWidth - padding);
+		float randomX    = minX + (float) (Math.random() * (maxX - minX));
 
 		if      ( this.score < 150 ) this.lstEnemies.add( new Enemy(30, 15, -100f, randomX) );
 		else if ( spawnEnemy > 90f ) this.lstEnemies.add( new Enemy(60, 60, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.DKGRAY ) );

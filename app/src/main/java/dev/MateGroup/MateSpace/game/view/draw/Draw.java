@@ -3,24 +3,27 @@ package dev.MateGroup.MateSpace.game.view.draw;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Typeface;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import java.util.List;
+
 import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
 import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
+import dev.MateGroup.MateSpace.interfaces.IControllerForView;
 
 public class Draw
 {
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*///E
-	private GameController ctrl;
-	private Paint          paint;
+	private IControllerForView ctrl;
+	private Paint              paint;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public Draw(GameController ctrl)
+	public Draw(IControllerForView ctrl)
 	{
 		this.ctrl    = ctrl;
 		this.paint   = new Paint();
@@ -78,5 +81,37 @@ public class Draw
 		float  x         = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
 		float  y         = (float) this.ctrl.getScreenHeight() / 2f;
 		canvas.drawText(gameOver, x, y, this.paint);
+	}
+
+	public void drawSquare(Path squareToDraw, Canvas canvas)
+	{
+		this.paint.setColor(Color.YELLOW);
+		this.paint.setStrokeWidth(8f);
+		canvas.drawPath(squareToDraw, this.paint);
+		this.paint.setStyle(Paint.Style.FILL);
+	}
+
+	public void drawMessage(int currentStep, Canvas canvas)
+	{
+		this.paint.setColor(Color.WHITE);
+		this.paint.setTextSize(100f);
+
+		String message = "";
+		switch (currentStep)
+		{
+			case 1 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step1); break;}
+			case 2 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step2); break;}
+			case 3 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step3); break;}
+			case 4 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step4); break;}
+			//case 5 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step5); break;}
+			//case 6 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step6); break;}
+			//case 7 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step7); break;}
+			//case 8 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step8); break;}
+		}
+
+		float textWidth = this.paint.measureText(message);
+		float  x         = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
+		float  y         = (float) this.ctrl.getScreenHeight() / 2f;
+		canvas.drawText(message, x, y, this.paint);
 	}
 }

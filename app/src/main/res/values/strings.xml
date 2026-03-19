@@ -1,16 +1,20 @@
 <resources>
-    <string name="app_name">MateSpace</string>
-    <string name="btnPlay">Nouvelle Partie</string>
-    <string name="btnTuto">Tutoriel</string>
-    <string name="btnScoreBoard">Statistiques</string>
-    <string name="btnSettings">Paramètres</string>
-    <string name="CategMouvements">Mouvements</string>
-    <string name="RadioMouv1">Manuel</string>
-    <string name="RadioMouv2">Vecteur</string>
-    <string name="CategFPS">FPS Max : %1$d</string>
-    <string name="CategTheme">Thèmes</string>
-    <string name="soon">à venir…</string>
-    <string name="btnRetour">Menu Principal</string>
-    <string name="btnExit">Quitter</string>
-	<string name = "gameOver">Perdu</string>
+	<string name="app_name">MateSpace</string>
+	<string name="btnPlay">Nouvelle Partie</string>
+	<string name="btnTuto">Tutoriel</string>
+	<string name="btnScoreBoard">Statistiques</string>
+	<string name="btnSettings">Paramètres</string>
+	<string name="CategMouvements">Mouvements</string>
+	<string name="RadioMouv1">Manuel</string>
+	<string name="RadioMouv2">Vecteur</string>
+	<string name="CategFPS">FPS Max : %1$d</string>
+	<string name="CategTheme">Thèmes</string>
+	<string name="soon">à venir…</string>
+	<string name="btnRetour">Menu Principal</string>
+	<string name="btnExit">Quitter</string>
+	<string name="gameOver">Perdu</string>
+	<string name="step1" translatable="false">Déplacer le vaiseau dans le carré de gauche.</string>
+	<string name="step2" translatable="false">Déplacer le vaisseau dans le carré de droite.</string>
+	<string name="step3" translatable="false">Aller sur le carré et détruiser l\'ennemie</string>
+	<string name="step4">Eléminier l\'adversaire en se placçant dessous</string>
 </resources>

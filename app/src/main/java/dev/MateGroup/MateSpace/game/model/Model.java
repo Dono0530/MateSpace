@@ -104,12 +104,12 @@ public class Model
 		else if ( spawnEnemy > 90f ) this.lstEnemies.add( new Enemy(60, 60, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.DKGRAY ) );
 		else if ( spawnEnemy > 80f ) this.lstEnemies.add( new Enemy(50, 50, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.LTGRAY ) );
 		else if ( spawnEnemy > 70f ) this.lstEnemies.add( new Enemy(45, 40, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.GRAY   ) );
-		else                         this.lstEnemies.add( new Enemy(40, 20, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.MAGENTA) );
+		else                         this.lstEnemies.add( new Enemy(40, 20, randomX, -100f, 50, EnemyType.ASTEROIDE  , Color.MAGENTA) );
 	}
 	public void bougerSpaceship( float x, float y )
 	{
 		this.spaceship.setPosX(x);
-		//this.spaceship.setPosY(y);
+		this.spaceship.setPosY(y);
 	}
 
 

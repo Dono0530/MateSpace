@@ -1,6 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.thread;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IControllerForThread;
 
 public class ThreadMouvement extends Thread
 {
@@ -9,13 +9,13 @@ public class ThreadMouvement extends Thread
 	/*╚════════════════════════╝*/
 	public static final long  FPS        = 60;
 	private static final long DUREE_TICK =  1000 / FPS;
-	private GameController     ctrl;
+	private IControllerForThread ctrl;
 	private boolean            estLancee;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public ThreadMouvement ( GameController ctrl )
+	public ThreadMouvement ( IControllerForThread ctrl )
 	{
 		this.ctrl      = ctrl;
 		this.estLancee = true;
@@ -36,7 +36,7 @@ public class ThreadMouvement extends Thread
 			{
 				lastTime = currentTime;
 
-				this.ctrl.maj();
+				this.ctrl.majModel();
 			}
 		}
 	}

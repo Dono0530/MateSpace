@@ -6,7 +6,7 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.interfaces.IControllerForInput;
 import dev.MateGroup.MateSpace.settings.Settings;
 
 public class InputManager implements SensorEventListener
@@ -14,7 +14,7 @@ public class InputManager implements SensorEventListener
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
-	private GameController ctlr;
+	private IControllerForInput ctlr;
 	private boolean        utiliserGyro;
 	private SensorManager  sensorManager;
 
@@ -28,7 +28,7 @@ public class InputManager implements SensorEventListener
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public InputManager( GameController ctlr, Context context )
+	public InputManager( IControllerForInput ctlr, Context context )
 	{
 		this.ctlr         = ctlr;
 		this.utiliserGyro = Settings.getUtiliserGyro();
@@ -56,7 +56,7 @@ public class InputManager implements SensorEventListener
 	{
 		this.touchX = x;
 		this.touchY = y;
-		if ( !this.utiliserGyro ) { this.ctlr.bougerSpaceship(this.limiterPositionX(x), y); }
+		if ( !this.utiliserGyro ) { this.ctlr.bougerSpaceship(this.limiterPositionX(x), this.ctlr.getSpaceshipY()); }
 		return true;
 	}
 
@@ -77,7 +77,8 @@ public class InputManager implements SensorEventListener
 		float newX = this.limiterPositionX(this.ctlr.getSpaceshipX() + deltaX);
 		float newY = this.ctlr.getSpaceshipY() + deltaY;
 
-		this.ctlr.bougerSpaceship(newX, newY);
+		//this.ctlr.bougerSpaceship(newX, newY);
+		this.ctlr.bougerSpaceship(newX, this.ctlr.getSpaceshipY());
 	}
 
 	@Override

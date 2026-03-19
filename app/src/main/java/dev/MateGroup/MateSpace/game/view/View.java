@@ -5,28 +5,31 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.view.MotionEvent;
 
-import dev.MateGroup.MateSpace.game.controller.GameController;
+import dev.MateGroup.MateSpace.game.controller.BaseController;
+import dev.MateGroup.MateSpace.game.controller.TurorialController;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
 import dev.MateGroup.MateSpace.game.view.input.InputManager;
+import dev.MateGroup.MateSpace.interfaces.IControllerForInput;
+import dev.MateGroup.MateSpace.interfaces.IControllerForView;
 
 public class View extends android.view.View
 {
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
 	/*╚════════════════════════╝*/
-	private GameController ctlr;
-	private InputManager   inputManager;
-	private Draw           draw;
+	private IControllerForView ctlr;
+	private InputManager       inputManager;
+	private Draw               draw;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
-	public View( Context context, GameController ctlr )
+	public View( IControllerForView ctlr, Context context)
 	{
-		super(context);
+		super( context );
 		this.ctlr         = ctlr;
 		this.draw         = new Draw ( ctlr );
-		this.inputManager = new InputManager( ctlr, context );
+		this.inputManager = new InputManager( (IControllerForInput) ctlr, context );
 	}
 
 	/*╔════════════════════════╗*/
@@ -42,9 +45,14 @@ public class View extends android.view.View
 	{
 		super.onSizeChanged(width, height, oldw, oldh);
 
-		this.ctlr.setScreenDimensions   (width, height);
-		this.ctlr.getSpaceship().setPosX(width /    2f);
-		this.ctlr.getSpaceship().setPosY(height - 375f);
+		this.ctlr.setScreenDimensions(width, height);
+		this.ctlr.bougerSpaceship( width / 2f, height - 375f );
+
+		if ( this.ctlr instanceof TurorialController )
+		{
+			TurorialController tutoCtrl = (TurorialController) this.ctlr;
+			tutoCtrl.showCurrentStep();
+		}
 	}
 
 	@Override
@@ -57,6 +65,16 @@ public class View extends android.view.View
 		{
 			this.draw.drawGameOver(canvas);
 			return;
+		}
+
+		if ( this.ctlr instanceof TurorialController )
+		{
+			TurorialController tutoCtrl = (TurorialController) this.ctlr;
+			if ( ! tutoCtrl.getSquareToDraw().isEmpty() )
+			{
+				this.draw.drawSquare ( tutoCtrl.getSquareToDraw(), canvas );
+				this.draw.drawMessage( tutoCtrl.getCurrentStep (), canvas );
+			}
 		}
 
 		this.draw.drawProjectiles( canvas );

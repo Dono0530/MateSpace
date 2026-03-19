@@ -1,0 +1,95 @@
+package dev.MateGroup.MateSpace.activities;
+
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+
+import androidx.appcompat.app.AppCompatActivity;
+import dev.MateGroup.MateSpace.game.controller.TurorialController;
+import dev.MateGroup.MateSpace.interfaces.IGameActivity;
+
+public class TutorialActivity extends AppCompatActivity implements IGameActivity
+{
+	/*╔════════════════════════╗*/
+	/*║   Run : Thread         ║*/
+	/*╚════════════════════════╝*/
+	private TurorialController tutoController;
+
+	/*╔════════════════════════╗*/
+	/*║   Run : Thread         ║*/
+	/*╚════════════════════════╝*/
+	@Override
+	protected void onCreate(Bundle savedInstanceState)
+	{
+		this.tutoController = new TurorialController( this );
+
+		super.onCreate      ( savedInstanceState            );
+		super.setContentView( this.tutoController.getView() );
+
+		this.activerFullscreen();
+	}
+
+	@Override
+	protected void onResume()
+	{
+		super.onResume();
+		activerFullscreen();
+	}
+
+	@Override
+	protected void onPause()
+	{
+		super.onPause();
+		this.tutoController.getView().getInputManager().liberer();
+	}
+
+	private void activerFullscreen()
+	{
+		if ( Build.VERSION.SDK_INT >= Build.VERSION_CODES.R )
+		{
+			// Android 11+ : utiliser WindowInsetsController
+			WindowInsetsController controller = getWindow().getInsetsController();
+			if ( controller != null )
+			{
+				controller.hide( WindowInsets.Type.systemBars());
+				controller.setSystemBarsBehavior( WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE );
+			}
+		}
+		else
+		{
+			// Anciennes versions : utiliser setSystemUiVisibility
+			getWindow().getDecorView().setSystemUiVisibility(
+				View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+				| View.SYSTEM_UI_FLAG_FULLSCREEN
+				| View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+				| View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+				| View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+				| View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+			);
+		}
+	}
+	@Override
+	public void stopActivity()
+	{
+		if ( this.tutoController != null )
+		{
+			this.tutoController.stop();
+			this.tutoController.setGameOver( true );
+			this.tutoController.getView().invalidate();
+		}
+
+		this.getWindow().getDecorView().postDelayed( () -> super.finish(), 2000 );
+	}
+
+	@Override
+	protected void onDestroy()
+	{
+		if (this.tutoController != null)
+		{
+			this.tutoController.stop();
+		}
+		super.onDestroy();
+	}
+}

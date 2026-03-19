@@ -7,11 +7,11 @@ public class ThreadProjectile extends Thread
 	/*╔════════════════════════╗*/
 	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
-	public static final long  FPS        = 7;
-	private static final long DUREE_TICK =  1000 / FPS;
+	public static final long     FPS        = 7;
+	private static final long    DUREE_TICK =  1000 / FPS;
 
-	private IControllerForThread     ctrl;
-	private boolean            estLancee;
+	private IControllerForThread ctrl;
+	private boolean              estLancee;
 
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
@@ -25,34 +25,23 @@ public class ThreadProjectile extends Thread
 	/*╔════════════════════════╗*/
 	/*║   Run : Thread         ║*/
 	/*╚════════════════════════╝*/
-	/* Fichier : ThreadGame.java */
 	public void run()
 	{
-		// On calcule le délai cible entre deux frames (ex: 1000ms / 60fps = 16ms)
 		long targetDelay = 1000 / FPS;
-		long lastTime = System.currentTimeMillis();
+		long lastTime    = System.currentTimeMillis();
 
 		while (estLancee && !isInterrupted())
 		{
 			long startTime = System.currentTimeMillis();
 
-			// 1. Exécuter la logique
 			this.ctrl.majModelProjectile();
 
-			// 2. Calculer le temps écoulé pour cette exécution
 			long processTime = System.currentTimeMillis() - startTime;
+			long timeToSleep = targetDelay                - processTime;
 
-			// 3. Calculer le temps restant à dormir pour respecter le FPS
-			long timeToSleep = targetDelay - processTime;
-
-			// 4. Si on a fini en avance, on dort le temps restant (C'est ÇA qui sauve le CPU)
 			if (timeToSleep > 0)
 			{
-				try {
-					Thread.sleep(timeToSleep);
-				} catch (InterruptedException e) {
-					this.interrupt();
-				}
+				try { Thread.sleep(timeToSleep); } catch (InterruptedException e) { this.interrupt(); }
 			}
 		}
 	}

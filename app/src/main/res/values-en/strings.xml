@@ -8,12 +8,12 @@
     <string name="CategMouvements">Movements</string>
     <string name="RadioMouv1">Manual</string>
     <string name="RadioMouv2">Vector</string>
-    <string name = "CategFPS">Max FPS : %1$d</string>
+    <string name="CategFPS">Max FPS : %1$d</string>
     <string name="CategTheme">Themes</string>
     <string name="soon">Coming soon...</string>
     <string name="btnRetour">Main Menu</string>
     <string name="btnExit">Exit</string>
-    <string name = "gameOver">Game Over</string>
+    <string name="gameOver">Game Over</string>
     <string name="step1">Move the spaceship to the left square.</string>
     <string name="step2">Move the spaceship to the right square.</string>
     <string name="step3">Go to the square and destroy the enemy.</string>

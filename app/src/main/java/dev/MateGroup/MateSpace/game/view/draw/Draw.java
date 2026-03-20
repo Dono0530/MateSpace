@@ -80,6 +80,13 @@ public class Draw
 		float  x         = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
 		float  y         = (float) this.ctrl.getScreenHeight() / 2f;
 		canvas.drawText(gameOver, x, y, this.paint);
+
+
+		String score = this.ctrl.getContext().getString( dev.MateGroup.MateSpace.R.string.score ) + " " + String.valueOf(this.ctrl.getScore());
+		textWidth    = this.paint.measureText(score);
+		x            = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
+		y            = (float) this.ctrl.getScreenHeight() / 2f + 100f;
+		canvas.drawText(score, x, y, this.paint);
 	}
 
 	public void drawSquare(Path squareToDraw, Canvas canvas)

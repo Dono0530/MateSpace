@@ -17,4 +17,5 @@
     <string name="step2">Déplacer le vaisseau dans le carré de droite.</string>
     <string name="step3">Aller sur le carré et détruisez l\'ennemi.</string>
     <string name="step4">Éliminer l\'adversaire en se plaçant dessous.</string>
+    <string name="score" translatable="false">Score :</string>
 </resources>

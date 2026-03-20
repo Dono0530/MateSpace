@@ -1,5 +1,7 @@
 package dev.MateGroup.MateSpace.settings;
 
+import dev.MateGroup.MateSpace.Saves.Save;
+
 public final class Settings
 {
 	private static int     FPS          = 60;
@@ -20,7 +22,6 @@ public final class Settings
 	{
 		Settings.utiliserGyro = utiliserGyro;
 	}
-
 
 	public static void setFPS( int FPS )
 	{

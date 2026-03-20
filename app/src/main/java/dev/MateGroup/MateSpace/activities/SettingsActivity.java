@@ -7,6 +7,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.R;
+import dev.MateGroup.MateSpace.Saves.Save;
 import dev.MateGroup.MateSpace.settings.Settings;
 
 public class SettingsActivity extends AppCompatActivity
@@ -42,19 +43,21 @@ public class SettingsActivity extends AppCompatActivity
 			this.radioMouv2.setChecked( true );
 		}
 
-		this.seekBarFPS.setProgress( Settings.getFPS() );
-		txtViewFPSMax.setText( getString( R.string.CategFPS, Settings.getFPS() ) );
+
+		this.seekBarFPS.setProgress( Settings.getFPS()  );
+		this.txtViewFPSMax.setText( getString( R.string.CategFPS, Settings.getFPS() ) );
 
 
-		this.radioMouv1.setOnClickListener( v -> Settings.setUtiliserGyro( false ) );
-		this.radioMouv2.setOnClickListener( v -> Settings.setUtiliserGyro( true  ) );
+		this.radioMouv1.setOnClickListener( v -> Save.saveGyro( this, false ) );
+		this.radioMouv2.setOnClickListener( v -> Save.saveGyro( this, true ) );
 		this.btnRetour .setOnClickListener( v -> this.finish() );
 
 		this.seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener() {
 			@Override
-			public void onProgressChanged( SeekBar seekBar, int progress, boolean fromUser ) {
-				txtViewFPSMax.setText( getString( R.string.CategFPS, progress ) );
-				Settings.setFPS( progress );
+			public void onProgressChanged( SeekBar seekBar, int progress, boolean fromUser )
+			{
+				SettingsActivity.this.txtViewFPSMax.setText( getString( R.string.CategFPS, progress ) );
+				Save.saveFPS( SettingsActivity.this, progress );
 			}
 			@Override
 			public void onStartTrackingTouch( SeekBar seekBar ) {}

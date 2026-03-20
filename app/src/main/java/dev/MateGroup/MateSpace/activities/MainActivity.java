@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.R;
+import dev.MateGroup.MateSpace.Saves.Save;
+import dev.MateGroup.MateSpace.settings.Settings;
 
 
 public class MainActivity extends AppCompatActivity
@@ -12,6 +14,9 @@ public class MainActivity extends AppCompatActivity
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
 	{
+		Save.loadFPS(this);
+		Save.loadGyro(this);
+
 		super     .onCreate      ( savedInstanceState       );
 		this      .setContentView( R.layout.activity_main   );
 

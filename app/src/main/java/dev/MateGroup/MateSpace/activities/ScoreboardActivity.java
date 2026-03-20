@@ -1,0 +1,45 @@
+package dev.MateGroup.MateSpace.activities;
+
+import android.os.Bundle;
+
+import android.widget.TextView;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import dev.MateGroup.MateSpace.R;
+
+public class ScoreboardActivity extends AppCompatActivity
+{
+
+	private TextView txtScoreMax;
+	private TextView txtScoreMoy;
+	private TextView txtLastScore;
+
+	private TextView txtNbPlayed;
+	private TextView txtTimePlayed;
+
+	@Override
+	protected void onCreate( Bundle savedInstanceState )
+	{
+		super.onCreate( savedInstanceState           );
+		setContentView( R.layout.activity_scoreboard );
+
+		/*╔════════════════════════╗*/
+		/*║   Catégorie Scores     ║*/
+		/*╚════════════════════════╝*/
+		this.txtScoreMax   = findViewById( R.id.txtScoreMax   );
+		this.txtScoreMoy   = findViewById( R.id.txtScoreMoy   );
+		this.txtLastScore  = findViewById( R.id.txtLastScore  );
+
+		/*╔════════════════════════╗*/
+		/*║   Catégorie Parties    ║*/
+		/*╚════════════════════════╝*/
+		this.txtNbPlayed   = findViewById( R.id.txtNbPlayed   );
+		this.txtTimePlayed = findViewById( R.id.txtTimePlayed );
+
+
+
+	}
+}

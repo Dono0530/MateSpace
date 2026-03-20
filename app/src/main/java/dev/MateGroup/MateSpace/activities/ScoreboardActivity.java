@@ -2,6 +2,7 @@ package dev.MateGroup.MateSpace.activities;
 
 import android.os.Bundle;
 
+import android.widget.Button;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,8 @@ public class ScoreboardActivity extends AppCompatActivity
 
 	private TextView txtNbPlayed;
 	private TextView txtTimePlayed;
+
+	private Button btnRetour;
 
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
@@ -39,6 +42,8 @@ public class ScoreboardActivity extends AppCompatActivity
 		this.txtNbPlayed   = findViewById( R.id.txtNbPlayed   );
 		this.txtTimePlayed = findViewById( R.id.txtTimePlayed );
 
+		this.btnRetour     = findViewById( R.id.btnRetour  );
+		this.btnRetour .setOnClickListener( v -> this.finish() );
 
 
 	}

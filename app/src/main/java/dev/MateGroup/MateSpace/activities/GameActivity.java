@@ -7,6 +7,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 
 import androidx.appcompat.app.AppCompatActivity;
+import dev.MateGroup.MateSpace.Saves.Save;
 import dev.MateGroup.MateSpace.game.controller.GameController;
 import dev.MateGroup.MateSpace.interfaces.IGameActivity;
 
@@ -15,6 +16,8 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	/*╔════════════════════════╗*/
 	/*║   Run : Thread         ║*/
 	/*╚════════════════════════╝*/
+	private long           debut;
+
 	private GameController gameController;
 
 	/*╔════════════════════════╗*/
@@ -39,6 +42,8 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	{
 		super.onResume();
 		activerFullscreen();
+
+		this.debut = System.currentTimeMillis();
 	}
 
 	@Override
@@ -46,6 +51,9 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	{
 		super.onPause();
 		this.gameController.getView().getInputManager().liberer();
+
+		long tempsUtilisation = System.currentTimeMillis() - this.debut;
+		Save.saveTimePlayed( this, (int) (tempsUtilisation / 1000) );
 	}
 
 	private void activerFullscreen()

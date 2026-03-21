@@ -133,4 +133,21 @@ public final class Save
 	{
 		return Save.loadScores( context ).size();
 	}
+
+	public static void saveTimePlayed( Context context, int timePlayed )
+	{
+		SharedPreferences        spTimePlayed = context.getSharedPreferences("TimePlayed",MODE_PRIVATE);
+		SharedPreferences.Editor editor       = spTimePlayed.edit();
+
+		int timeGlobal = Save.loadTimePlayed(context) + timePlayed;
+
+		editor.putInt("TimePlayed", timeGlobal) ;
+		editor.apply();
+	}
+
+	public static int loadTimePlayed( Context context )
+	{
+		SharedPreferences spTimePlayed = context.getSharedPreferences("TimePlayed",MODE_PRIVATE);
+		return spTimePlayed.getInt("TimePlayed", 0);
+	}
 }

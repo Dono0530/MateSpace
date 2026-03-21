@@ -22,7 +22,7 @@ public class ScoreboardActivity extends AppCompatActivity
 	private TextView txtNbPlayed;
 	private TextView txtTimePlayed;
 
-	private Button btnRetour;
+	private Button   btnRetour;
 
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
@@ -51,7 +51,15 @@ public class ScoreboardActivity extends AppCompatActivity
 		this.txtLastScore.setText( "Dernier Score : " + Save.loadScore   (this) );
 
 		this.txtNbPlayed.setText( "Nombre de parties jouées : " + Save.loadNbGames(this) );
-		//this.txtTimePlayed.setText( "Temps de jeu : " + Save.loadTimePlayed(this) );
+
+		int TempsJeux = Save.loadTimePlayed(this);
+		if (TempsJeux > 60)
+		{
+			int heures = TempsJeux / 60;
+			int minutes = TempsJeux % 60;
+			this.txtTimePlayed.setText( "Temps de jeu : " + heures + "h " + minutes + "min" );
+		}
+		this.txtTimePlayed.setText( "Temps de jeu : " + Save.loadTimePlayed(this) + "s" );
 
 	}
 }

@@ -10,6 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import dev.MateGroup.MateSpace.R;
+import dev.MateGroup.MateSpace.Saves.Save;
 
 public class ScoreboardActivity extends AppCompatActivity
 {
@@ -45,6 +46,9 @@ public class ScoreboardActivity extends AppCompatActivity
 		this.btnRetour     = findViewById( R.id.btnRetour  );
 		this.btnRetour .setOnClickListener( v -> this.finish() );
 
+		this.txtScoreMax.setText( "Score Max : " + Save.loadScoreMax(this) );
+		//this.txtScoreMoy.setText( "Score Moy : " + Save.loadScoreMoy(this) );
+		this.txtLastScore.setText( "Dernier Score : " + Save.loadScore(this) );
 
 	}
 }

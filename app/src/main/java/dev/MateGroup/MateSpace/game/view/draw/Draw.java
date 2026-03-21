@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 
 import java.util.List;
 
+import dev.MateGroup.MateSpace.Saves.Save;
 import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
 import dev.MateGroup.MateSpace.game.model.entity.projectile.Projectile;
 import dev.MateGroup.MateSpace.interfaces.IControllerForView;
@@ -87,6 +88,8 @@ public class Draw
 		x            = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
 		y            = (float) this.ctrl.getScreenHeight() / 2f + 100f;
 		canvas.drawText(score, x, y, this.paint);
+
+		Save.saveScore( this.ctrl.getContext(), this.ctrl.getScore() );
 	}
 
 	public void drawSquare(Path squareToDraw, Canvas canvas)

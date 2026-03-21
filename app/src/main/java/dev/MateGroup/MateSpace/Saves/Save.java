@@ -8,6 +8,29 @@ import static android.content.Context.MODE_PRIVATE;
 
 public final class Save
 {
+	public static void saveScore(Context context, int score)
+	{
+
+		if (loadScoreMax( context ) < score)
+		{
+			Save.saveScoreMax( context, score );
+		}
+
+		SharedPreferences spScore = context.getSharedPreferences("Score",MODE_PRIVATE);
+		SharedPreferences.Editor editor = spScore.edit();
+		editor.putInt("Score", score);
+		editor.apply();
+
+	}
+
+	public static void saveScoreMax( Context context, int scoreMax )
+	{
+		SharedPreferences spScore = context.getSharedPreferences("ScoreMax",MODE_PRIVATE);
+		SharedPreferences.Editor editor = spScore.edit();
+		editor.putInt("ScoreMax", scoreMax);
+		editor.apply();
+	}
+
 	public static void saveFPS( Context context, int FPS )
 	{
 		SharedPreferences spFPS = context.getSharedPreferences("FPS",MODE_PRIVATE);
@@ -31,14 +54,6 @@ public final class Save
 		Settings.setUtiliserGyro( gyro );
 	}
 
-	public static void saveScore( Context context, int score )
-	{
-		SharedPreferences spScore = context.getSharedPreferences("Score",MODE_PRIVATE);
-
-		SharedPreferences.Editor editor = spScore.edit();
-		editor.putInt("Score",score);
-		editor.apply();
-	}
 
 	public static void loadFPS( Context context )
 	{
@@ -56,5 +71,11 @@ public final class Save
 	{
 		SharedPreferences spScore = context.getSharedPreferences( "Score", MODE_PRIVATE );
 		return spScore.getInt( "Score", 0 );
+	}
+
+	public static int loadScoreMax( Context context )
+	{
+		SharedPreferences spScore = context.getSharedPreferences( "ScoreMax", MODE_PRIVATE );
+		return spScore.getInt( "ScoreMax", 0 );
 	}
 }

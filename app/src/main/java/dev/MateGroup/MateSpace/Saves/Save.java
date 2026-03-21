@@ -4,6 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import dev.MateGroup.MateSpace.settings.Settings;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
+
 import static android.content.Context.MODE_PRIVATE;
 
 public final class Save
@@ -15,12 +19,44 @@ public final class Save
 		{
 			Save.saveScoreMax( context, score );
 		}
-
+		//uniquement le dernier score
 		SharedPreferences spScore = context.getSharedPreferences("Score",MODE_PRIVATE);
 		SharedPreferences.Editor editor = spScore.edit();
 		editor.putInt("Score", score);
 		editor.apply();
 
+		//tous les scores
+		SharedPreferences spScores = context.getSharedPreferences("Scores",MODE_PRIVATE);
+		List<Integer>     lstScores     = new ArrayList<Integer>(Save.loadScores( context));
+
+		lstScores.add(score);
+
+		StringBuilder     str      = new StringBuilder();
+		for (Integer i : lstScores)
+		{
+			str.append(i).append(",");
+		}
+		spScores.edit().putString("string", str.toString()).apply();
+
+	}
+
+	public static List<Integer> loadScores( Context context)
+	{
+		SharedPreferences spScores    = context.getSharedPreferences("Scores",MODE_PRIVATE);
+		List<Integer>     lstScores   = new ArrayList<Integer>();
+		String            savedString = spScores.getString("string", "");
+		StringTokenizer   st          = new StringTokenizer( savedString, ",");
+
+		while(st.hasMoreTokens())
+		{
+			String token = st.nextToken();
+			if(!token.isEmpty())
+			{
+				lstScores.add( Integer.parseInt(token));
+			}
+		}
+
+		return lstScores;
 	}
 
 	public static void saveScoreMax( Context context, int scoreMax )
@@ -77,5 +113,24 @@ public final class Save
 	{
 		SharedPreferences spScore = context.getSharedPreferences( "ScoreMax", MODE_PRIVATE );
 		return spScore.getInt( "ScoreMax", 0 );
+	}
+
+	public static int loadScoreMoy(Context context)
+	{
+		List<Integer> lstScores = Save.loadScores( context );
+		int           somme     = 0;
+		if (lstScores.isEmpty()) {return somme;}
+
+		for (Integer score : lstScores)
+		{
+			somme += score;
+		}
+
+		return somme / lstScores.size();
+	}
+
+	public static int loadNbGames( Context context )
+	{
+		return Save.loadScores( context ).size();
 	}
 }

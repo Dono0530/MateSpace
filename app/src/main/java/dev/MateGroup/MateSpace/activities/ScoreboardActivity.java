@@ -46,9 +46,12 @@ public class ScoreboardActivity extends AppCompatActivity
 		this.btnRetour     = findViewById( R.id.btnRetour  );
 		this.btnRetour .setOnClickListener( v -> this.finish() );
 
-		this.txtScoreMax.setText( "Score Max : " + Save.loadScoreMax(this) );
-		//this.txtScoreMoy.setText( "Score Moy : " + Save.loadScoreMoy(this) );
-		this.txtLastScore.setText( "Dernier Score : " + Save.loadScore(this) );
+		this.txtScoreMax .setText( "Score Max : "     + Save.loadScoreMax(this) );
+		this.txtScoreMoy .setText( "Score Moy : "     + Save.loadScoreMoy(this) );
+		this.txtLastScore.setText( "Dernier Score : " + Save.loadScore   (this) );
+
+		this.txtNbPlayed.setText( "Nombre de parties jouées : " + Save.loadNbGames(this) );
+		//this.txtTimePlayed.setText( "Temps de jeu : " + Save.loadTimePlayed(this) );
 
 	}
 }

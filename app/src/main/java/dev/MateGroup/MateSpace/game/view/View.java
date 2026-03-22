@@ -5,7 +5,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.view.MotionEvent;
 
-import dev.MateGroup.MateSpace.game.controller.BaseController;
 import dev.MateGroup.MateSpace.game.controller.TurorialController;
 import dev.MateGroup.MateSpace.game.view.draw.Draw;
 import dev.MateGroup.MateSpace.game.view.input.InputManager;
@@ -20,6 +19,7 @@ public class View extends android.view.View
 	private IControllerForView ctlr;
 	private InputManager       inputManager;
 	private Draw               draw;
+	private boolean            estInitialise;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
@@ -27,9 +27,10 @@ public class View extends android.view.View
 	public View( IControllerForView ctlr, Context context)
 	{
 		super( context );
-		this.ctlr         = ctlr;
-		this.draw         = new Draw ( ctlr );
-		this.inputManager = new InputManager( (IControllerForInput) ctlr, context );
+		this.ctlr          = ctlr;
+		this.draw          = new Draw ( ctlr );
+		this.inputManager  = new InputManager( (IControllerForInput) ctlr, context );
+		this.estInitialise = false;
 	}
 
 	/*╔════════════════════════╗*/
@@ -46,7 +47,12 @@ public class View extends android.view.View
 		super.onSizeChanged(width, height, oldw, oldh);
 
 		this.ctlr.setScreenDimensions(width, height);
-		this.ctlr.bougerSpaceship( width / 2f, height - 375f );
+
+		if ( !this.estInitialise )
+		{
+			this.ctlr.bougerSpaceship( width / 2f, height - 375f );
+			this.estInitialise = true;
+		}
 
 		if ( this.ctlr instanceof TurorialController )
 		{

@@ -1,11 +1,13 @@
 package dev.MateGroup.MateSpace.activities;
 
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.game.controller.TurorialController;
 import dev.MateGroup.MateSpace.interfaces.IGameActivity;
@@ -36,13 +38,22 @@ public class TutorialActivity extends AppCompatActivity implements IGameActivity
 	{
 		super.onResume();
 		activerFullscreen();
+		this.tutoController.getView().getInputManager().activerGyro();
 	}
 
 	@Override
 	protected void onPause()
 	{
 		super.onPause();
-		this.tutoController.getView().getInputManager().liberer();
+		this.tutoController.getView().getInputManager().desactiverGyro();
+	}
+
+	@Override
+	public void onConfigurationChanged(@NonNull Configuration newConfig)
+	{
+		super.onConfigurationChanged(newConfig);
+		this.activerFullscreen();
+		if ( this.tutoController != null ) { this.tutoController.getView().invalidate(); }
 	}
 
 	private void activerFullscreen()

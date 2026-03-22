@@ -40,6 +40,7 @@ public class Spaceship extends Entity
 	/*╔════════════════════════╗*/
 	/*║   Abstract méthodes    ║*/
 	/*╚════════════════════════╝*/
-	public Path getPath () { return this.spaceshipType.createPath   ( this.posX, this.posY, this.size ); }
+	@Override
+	protected Path buildPath() { return this.spaceshipType.createPath(this.posX, this.posY, this.size); }
 
 }

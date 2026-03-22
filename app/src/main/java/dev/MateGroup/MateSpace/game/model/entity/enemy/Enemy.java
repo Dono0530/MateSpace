@@ -42,5 +42,6 @@ public class Enemy extends Entity
 	/*╔════════════════════════╗*/
 	/*║   Abstract méthodes    ║*/
 	/*╚════════════════════════╝*/
-	public Path getPath () { return this.enemyType.createPath   ( this.posX, this.posY, this.size ); }
+	@Override
+	protected Path buildPath() { return this.enemyType.createPath(this.posX, this.posY, this.size); }
 }

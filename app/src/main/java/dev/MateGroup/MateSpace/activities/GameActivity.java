@@ -1,11 +1,13 @@
 package dev.MateGroup.MateSpace.activities;
 
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.Saves.Save;
 import dev.MateGroup.MateSpace.game.controller.GameController;
@@ -42,6 +44,7 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	{
 		super.onResume();
 		activerFullscreen();
+		this.gameController.getView().getInputManager().activerGyro();
 
 		this.debut = System.currentTimeMillis();
 	}
@@ -50,10 +53,18 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	protected void onPause()
 	{
 		super.onPause();
-		this.gameController.getView().getInputManager().liberer();
+		this.gameController.getView().getInputManager().desactiverGyro();
 
 		long tempsUtilisation = System.currentTimeMillis() - this.debut;
 		Save.saveTimePlayed( this, (int) (tempsUtilisation / 1000) );
+	}
+
+	@Override
+	public void onConfigurationChanged(@NonNull Configuration newConfig)
+	{
+		super.onConfigurationChanged(newConfig);
+		this.activerFullscreen();
+		if ( this.gameController != null ) { this.gameController.getView().invalidate(); }
 	}
 
 	private void activerFullscreen()

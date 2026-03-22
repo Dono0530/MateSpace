@@ -39,6 +39,7 @@ public class Projectile extends Entity
 	/*╔════════════════════════╗*/
 	/*║   Abstract méthodes    ║*/
 	/*╚════════════════════════╝*/
-	public Path getPath () { return this.projectileType.createPath   ( this.posX, this.posY, this.size       ); }
+	@Override
+	protected Path buildPath() { return this.projectileType.createPath(this.posX, this.posY, this.size); }
 
 }

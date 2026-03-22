@@ -127,7 +127,7 @@ public class Model
 	public int              getScreenHeight  () { return this.screenHeight;   }
 	public int              getScore         () { return  this.score;         }
 
-	public void    setScreenDimensions(int width, int height          ) { this.screenWidth    = width; this.screenHeight = height; }
+	public void    setScreenDimensions(int width, int height          ) { this.screenWidth = width; this.screenHeight = height;    }
 	public void    setLstProjectiles  (List<Projectile> lstProjectiles) { this.lstProjectiles = lstProjectiles;                    }
 	public void    setLstEnemies      (List<Enemy     > lstEnemies    ) { this.lstEnemies     = lstEnemies;                        }
 	public void    setSpaceship       (Spaceship        spaceship     ) { this.spaceship      = spaceship;                         }

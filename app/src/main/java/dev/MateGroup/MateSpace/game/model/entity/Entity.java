@@ -1,7 +1,6 @@
 package dev.MateGroup.MateSpace.game.model.entity;
 
 
-import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PathMeasure;
 import android.graphics.Region;
@@ -15,16 +14,19 @@ public abstract class Entity
 	protected float posY;
 	protected float size;
 	protected int   color;
+	private Path    pathCache;
+	private boolean pathNonCalcule;
 
 	/*╔════════════════════════╗*/
 	/*║   Constrcuteur         ║*/
 	/*╚════════════════════════╝*/
 	public Entity( float posX, float posY, float size, int color )
 	{
-		this.posX  = posX;
-		this.posY  = posY;
-		this.size  = size;
-		this.color = color;
+		this.posX           = posX;
+		this.posY           = posY;
+		this.size           = size;
+		this.color          = color;
+		this.pathNonCalcule = true;
 	}
 
 	/*╔════════════════════════╗*/
@@ -35,13 +37,25 @@ public abstract class Entity
 	public synchronized  float getSize () { return this.size ; }
 	public synchronized  int   getColor() { return this.color; }
 
-	public synchronized   void setPosX( float posX  ) { this.posX = posX; }
-	public synchronized   void setPosY( float posY  ) { this.posY = posY; }
+	public synchronized   void setPosX( float posX  ) { this.posX = posX; this.pathNonCalcule = true; }
+	public synchronized   void setPosY( float posY  ) { this.posY = posY; this.pathNonCalcule = true; }
+	public synchronized   void setSize( float size  ) { this.size = size; this.pathNonCalcule = true; }
 
 	/*╔════════════════════════╗*/
 	/*║   Abstract méthodes    ║*/
 	/*╚════════════════════════╝*/
-    public abstract Path    getPath();
+	protected abstract Path buildPath();
+
+	public synchronized Path getPath()
+	{
+		if ( this.pathNonCalcule || this.pathCache == null )
+		{
+			this.pathCache      = this.buildPath();
+			this.pathNonCalcule = false;
+		}
+
+		return this.pathCache;
+	}
 
 	public boolean containsPoint(float x, float y)
 	{

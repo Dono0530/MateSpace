@@ -17,6 +17,8 @@ public class InputManager implements SensorEventListener
 	private IControllerForInput ctlr;
 	private boolean        utiliserGyro;
 	private SensorManager  sensorManager;
+	private Sensor         gyroscope;
+	private boolean        gyroEnregistre;
 
 	// Swipe
 	private float touchX;
@@ -34,12 +36,10 @@ public class InputManager implements SensorEventListener
 		this.utiliserGyro = Settings.getUtiliserGyro();
 
 		this.sensorManager = ( SensorManager ) context.getSystemService(Context.SENSOR_SERVICE);
+		this.gyroscope     = this.sensorManager == null ? null : this.sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
+		this.gyroEnregistre = false;
 
-		if ( this.utiliserGyro && this.sensorManager != null )
-		{
-			Sensor gyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
-			if ( gyroscope != null ) {sensorManager.registerListener(this, gyroscope, SensorManager.SENSOR_DELAY_GAME);}
-		}
+		this.activerGyro();
 	}
 
 	/*╔════════════════════════╗*/
@@ -84,6 +84,22 @@ public class InputManager implements SensorEventListener
 	@Override
 	public void onAccuracyChanged( Sensor sensor, int accuracy ) {}
 
+	public void activerGyro()
+	{
+		this.utiliserGyro = Settings.getUtiliserGyro();
+		if ( !this.utiliserGyro || this.sensorManager == null || this.gyroscope == null || this.gyroEnregistre ) { return; }
+
+		this.gyroEnregistre = this.sensorManager.registerListener(this, this.gyroscope, SensorManager.SENSOR_DELAY_GAME);
+	}
+
+	public void desactiverGyro()
+	{
+		if ( this.sensorManager == null || !this.gyroEnregistre ) { return; }
+
+		this.sensorManager.unregisterListener(this);
+		this.gyroEnregistre = false;
+	}
+
 	/*╔════════════════════════╗*/
 	/*║   Limitation positions ║*/
 	/*╚════════════════════════╝*/
@@ -96,10 +112,7 @@ public class InputManager implements SensorEventListener
 	/*╔════════════════════════╗*/
 	/*║   Libération           ║*/
 	/*╚════════════════════════╝*/
-	public void liberer()
-	{
-		if ( this.sensorManager != null ) { this.sensorManager.unregisterListener(this); }
-	}
+	public void liberer() { this.desactiverGyro(); }
 
 	/*╔════════════════════════╗*/
 	/*║   Getters              ║*/

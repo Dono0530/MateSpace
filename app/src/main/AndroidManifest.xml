@@ -16,12 +16,16 @@
                 android:exported="false"/>
         <activity
                 android:name=".activities.TutorialActivity"
+                android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize"
+                android:screenOrientation="portrait"
                 android:exported="false"/>
         <activity
                 android:name=".activities.SettingsActivity"
                 android:exported="false"/>
         <activity
                 android:name=".activities.GameActivity"
+                android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize"
+                android:screenOrientation="portrait"
                 android:exported="true"/>
         <activity
                 android:name=".activities.MainActivity"

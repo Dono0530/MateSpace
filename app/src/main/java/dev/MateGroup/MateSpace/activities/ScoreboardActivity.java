@@ -40,28 +40,28 @@ public class ScoreboardActivity extends AppCompatActivity
 		Button btnRetour = findViewById( R.id.btnRetour );
 		btnRetour.setOnClickListener( v -> this.finish() );
 
-		txtScoreMax.setText ( this.getString( R.string.ScoreMax  ) + Save.loadScoreMax( this ) );
-		txtScoreMoy.setText ( this.getString( R.string.ScoreMoy  ) + Save.loadScoreMoy( this ) );
-		txtLastScore.setText( this.getString( R.string.LastScore ) + Save.loadScore   ( this ) );
+		txtScoreMax.setText ( this.getString( R.string.ScoreMax  ) + " " +  Save.loadScoreMax( this ) );
+		txtScoreMoy.setText ( this.getString( R.string.ScoreMoy  ) + " " + Save.loadScoreMoy( this ) );
+		txtLastScore.setText( this.getString( R.string.LastScore ) + " " + Save.loadScore   ( this ) );
 
-		txtNbPlayed.setText ( this.getString( R.string.NbPlayed  ) + Save.loadNbGames ( this ) );
+		txtNbPlayed.setText ( this.getString( R.string.NbPlayed  ) + " " + Save.loadNbGames ( this ) );
 
 		int TempsJeux = Save.loadTimePlayed(this);
 
 		if (TempsJeux >= 3600)
 		{
 			int heures = TempsJeux / 3600;
-			txtTimePlayed.setText( this.getString( R.string.TimePlayed ) + heures + "h" );
+			txtTimePlayed.setText( this.getString( R.string.TimePlayed ) + " " + heures + "h" );
 		}
 		else if (TempsJeux >= 60)
 		{
 			int minutes  = TempsJeux / 60;
 			int secondes = TempsJeux % 60;
-			txtTimePlayed.setText( this.getString( R.string.TimePlayed ) + minutes + "min " + secondes + "s" );
+			txtTimePlayed.setText( this.getString( R.string.TimePlayed ) + " " + minutes + "min " + secondes + "s" );
 		}
 		else
 		{
-			txtTimePlayed.setText( this.getString( R.string.TimePlayed ) + TempsJeux + "s" );
+			txtTimePlayed.setText( this.getString( R.string.TimePlayed ) + " " + TempsJeux + "s" );
 		}
 
 

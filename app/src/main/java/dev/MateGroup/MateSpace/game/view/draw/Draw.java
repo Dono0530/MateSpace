@@ -21,14 +21,16 @@ public class Draw
 	/*╚════════════════════════╝*///E
 	private IControllerForView ctrl;
 	private Paint              paint;
+	private boolean            scoreSauvegarde;
 
 	/*╔════════════════════════╗*/
 	/*║     Constructeur       ║*/
 	/*╚════════════════════════╝*/
 	public Draw(IControllerForView ctrl)
 	{
-		this.ctrl    = ctrl;
-		this.paint   = new Paint();
+		this.ctrl            = ctrl;
+		this.paint           = new Paint();
+		this.scoreSauvegarde = false;
 	}
 
 	/*╔════════════════════════╗*/
@@ -60,6 +62,8 @@ public class Draw
 
 	public void drawScore(Canvas canvas)
 	{
+		this.scoreSauvegarde = false;
+
 		paint.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
 		paint.setTextSize(this.ctrl.getScreenWidth() * 0.07f);
 		paint.setColor(0xFF00FF44);
@@ -84,13 +88,17 @@ public class Draw
 		canvas.drawText(gameOver, x, y, this.paint);
 
 
-		String score = this.ctrl.getContext().getString( dev.MateGroup.MateSpace.R.string.score ) + " " + String.valueOf(this.ctrl.getScore());
+		String score = this.ctrl.getContext().getString( dev.MateGroup.MateSpace.R.string.score ) + " " + this.ctrl.getScore();
 		textWidth    = this.paint.measureText(score);
 		x            = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
 		y            = (float) this.ctrl.getScreenHeight() / 2f + 100f;
 		canvas.drawText(score, x, y, this.paint);
 
-		Save.saveScore( this.ctrl.getContext(), this.ctrl.getScore() );
+		if ( !this.scoreSauvegarde )
+		{
+			Save.saveScore( this.ctrl.getContext(), this.ctrl.getScore() );
+			this.scoreSauvegarde = true;
+		}
 	}
 
 	public void drawSquare(Path squareToDraw, Canvas canvas)

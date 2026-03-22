@@ -5,8 +5,9 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Typeface;
-
-import java.util.List;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
 import dev.MateGroup.MateSpace.Saves.Save;
 import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
@@ -102,25 +103,35 @@ public class Draw
 
 	public void drawMessage(int currentStep, Canvas canvas)
 	{
-		this.paint.setColor(Color.WHITE);
-		this.paint.setTextSize(100f);
-
-		String message = "";
+		String message;
 		switch (currentStep)
 		{
 			case 1 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step1); break;}
 			case 2 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step2); break;}
 			case 3 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step3); break;}
 			case 4 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step4); break;}
-			//case 5 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step5); break;}
-			//case 6 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step6); break;}
-			//case 7 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step7); break;}
-			//case 8 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step8); break;}
+			default : { return; }
 		}
 
-		float textWidth = this.paint.measureText(message);
-		float  x         = (float) this.ctrl.getScreenWidth () / 2f - textWidth / 2f;
-		float  y         = (float) this.ctrl.getScreenHeight() / 2f;
-		canvas.drawText(message, x, y, this.paint);
+		TextPaint textPaint = new TextPaint(this.paint);
+		textPaint.setColor(Color.WHITE);
+		textPaint.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+		textPaint.setTextSize(Math.max(32f, this.ctrl.getScreenWidth() * 0.055f));
+		textPaint.setAntiAlias(true);
+
+		int          largeurMax = (int) (this.ctrl.getScreenWidth() * 0.85f);
+		StaticLayout layout     = StaticLayout.Builder.obtain(message, 0, message.length(), textPaint, largeurMax)
+			.setAlignment(Layout.Alignment.ALIGN_CENTER)
+			.setLineSpacing(0f, 1.15f)
+			.setIncludePad(false)
+			.build();
+
+		float x = (this.ctrl.getScreenWidth() - layout.getWidth()) / 2f;
+		float y = (this.ctrl.getScreenHeight() - layout.getHeight()) / 2f;
+
+		canvas.save();
+		canvas.translate(x, y);
+		layout.draw(canvas);
+		canvas.restore();
 	}
 }

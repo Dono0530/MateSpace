@@ -106,7 +106,7 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 			this.gameController.getView().invalidate();
 		}
 
-		this.getWindow().getDecorView().postDelayed( () -> super.finish(), 2000 );
+		this.getWindow().getDecorView().postDelayed( super::finish, 2000 );
 	}
 
 	@Override

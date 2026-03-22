@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import dev.MateGroup.MateSpace.game.controller.TurorialController;
@@ -28,6 +29,7 @@ public class TutorialActivity extends AppCompatActivity implements IGameActivity
 		this.tutoController = new TurorialController( this );
 
 		super.onCreate      ( savedInstanceState            );
+		EdgeToEdge.enable( this );
 		super.setContentView( this.tutoController.getView() );
 
 		this.activerFullscreen();

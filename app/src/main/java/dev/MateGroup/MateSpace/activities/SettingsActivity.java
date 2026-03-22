@@ -5,48 +5,50 @@ import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import dev.MateGroup.MateSpace.R;
 import dev.MateGroup.MateSpace.Saves.Save;
 import dev.MateGroup.MateSpace.settings.Settings;
 
 public class SettingsActivity extends AppCompatActivity
 {
-	/*╔════════════════════════╗*/
-	/*║   Attributs            ║*/
-	/*╚════════════════════════╝*/
-	private RadioButton radioMouv1;
-	private RadioButton radioMouv2;
-	private SeekBar     seekBarFPS;
 	private TextView    txtViewFPSMax;
-	private Button      btnRetour;
 
 
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
 	{
-		super.onCreate( savedInstanceState );
-		setContentView( R.layout.activity_settings );
+		super.onCreate      ( savedInstanceState         );
+		EdgeToEdge.enable   ( this   );
+		super.setContentView( R.layout.activity_settings );
 
-		this.radioMouv1    = findViewById( R.id.RadioMouv1 );
-		this.radioMouv2    = findViewById( R.id.RadioMouv2 );
-		this.seekBarFPS    = findViewById( R.id.SeekBarFPS );
-		this.txtViewFPSMax = findViewById( R.id.FPSMax     );
-		this.btnRetour     = findViewById( R.id.btnRetour  );
+		/*╔════════════════════════╗*/
+		/*║   Attributs            ║*/
+		/*╚════════════════════════╝*/
+		RadioButton radioMouv1 = findViewById( R.id.RadioMouv1 );
+		RadioButton radioMouv2 = findViewById( R.id.RadioMouv2 );
+		SeekBar     seekBarFPS = findViewById( R.id.SeekBarFPS );
+		Button      btnRetour  = findViewById( R.id.btnRetour  );
 
-		if (! Settings.getUtiliserGyro() ) { this.radioMouv1.setChecked( true ); }
-		else                               { this.radioMouv2.setChecked( true ); }
+		this.txtViewFPSMax     = findViewById( R.id.FPSMax     );
+
+		if (! Settings.getUtiliserGyro() ) { radioMouv1.setChecked( true ); }
+		else                               { radioMouv2.setChecked( true ); }
 
 
-		this.seekBarFPS.setProgress( Settings.getFPS()  );
+		seekBarFPS.setProgress( Settings.getFPS() );
 		this.txtViewFPSMax.setText( getString( R.string.CategFPS, Settings.getFPS() ) );
 
 
-		this.radioMouv1.setOnClickListener( v -> Save.saveGyro( this, false ) );
-		this.radioMouv2.setOnClickListener( v -> Save.saveGyro( this, true ) );
-		this.btnRetour .setOnClickListener( v -> this.finish() );
+		radioMouv1.setOnClickListener( v -> Save.saveGyro( this, false ) );
+		radioMouv2.setOnClickListener( v -> Save.saveGyro( this, true )  );
+		btnRetour.setOnClickListener ( v -> this.finish()                             );
 
-		this.seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener()
+		seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener()
 		{
 			@Override
 			public void onProgressChanged( SeekBar seekBar, int progress, boolean fromUser )
@@ -59,6 +61,16 @@ public class SettingsActivity extends AppCompatActivity
 
 			@Override
 			public void onStopTrackingTouch( SeekBar seekBar ) {}
+		} );
+
+		/*╔════════════════════════╗*/
+		/*║   Gestion Padding      ║*/
+		/*╚════════════════════════╝*/
+		ViewCompat.setOnApplyWindowInsetsListener( findViewById( R.id.bottom_sheet ), ( v, insets) ->
+		{
+			Insets systemBars = insets.getInsets( WindowInsetsCompat.Type.systemBars() );
+			v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), systemBars.bottom);
+			return insets;
 		} );
 	}
 }

@@ -18,10 +18,18 @@
     <string name="step2">Move the spaceship to the right square.</string>
     <string name="step3">Go to the square and destroy the enemy.</string>
     <string name="step4">Eliminate the enemy by going under it.</string>
-	<string name="step5">Enemy -> Asteroïde_2 (15 HP et 15 de score)</string>
-	<string name="step6">Enemy -> Asteroïde_2 (40 HP and 20 score)</string>
-	<string name="step7">Enemy -> Spaceship_1(45 HP and 40 score)</string>
-	<string name="step8">Enemy -> Spaceship_1(50 HP and 50 score)</string>
-	<string name="step9">Enemy -> Spaceship_1(60 HP and 60 score)</string>
+	<string name="step5">"Enemy -> Asteroid 1 \n(15 HP and 15 score)"</string>
+	<string name="step6">"Enemy -> Asteroid 2 \n(40 HP and 20 score)"</string>
+	<string name="step7">"Enemy -> Spaceship 1 \n(45 HP and 40 score)"</string>
+	<string name="step8">"Enemy -> Spaceship 2 \n(50 HP and 50 score)"</string>
+	<string name="step9">"Enemy -> Spaceship 3 \n(60 HP and 60 score)"</string>
 	<string name="step10">Tutorial complete, your turn !</string>
+    <string name="score">Score:</string>
+    <string name="CategScore">Scores</string>
+    <string name="ScoreMax">Max Score:</string>
+    <string name="ScoreMoy">Average Score:</string>
+    <string name="LastScore">Last Score:</string>
+    <string name="CategParties">Games</string>
+    <string name="NbPlayed">Number of games played:</string>
+    <string name="TimePlayed">Time played:</string>
 </resources>

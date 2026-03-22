@@ -3,6 +3,7 @@ package dev.MateGroup.MateSpace.Saves;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
+import dev.MateGroup.MateSpace.activities.TutorialActivity;
 import dev.MateGroup.MateSpace.settings.Settings;
 
 import java.util.ArrayList;
@@ -31,6 +32,8 @@ public final class Save
 	/*╚════════════════════════╝*/
 	public static void saveScore(Context context, int score)
 	{
+		if (context instanceof TutorialActivity ) { return; }
+
 		Editor        editor    = Save.getSharedPreferences( context ).edit();
 		List<Integer> lstScores = new ArrayList<>(Save.loadScores( context));
 		StringBuilder strScores = new StringBuilder();

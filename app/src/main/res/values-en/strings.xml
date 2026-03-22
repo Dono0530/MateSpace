@@ -18,4 +18,12 @@
     <string name="step2">Move the spaceship to the right square.</string>
     <string name="step3">Go to the square and destroy the enemy.</string>
     <string name="step4">Eliminate the enemy by going under it.</string>
+    <string name="score">Score:</string>
+    <string name="CategScore">Scores</string>
+    <string name="ScoreMax">Max Score:</string>
+    <string name="ScoreMoy">Average Score:</string>
+    <string name="LastScore">Last Score:</string>
+    <string name="CategParties">Games</string>
+    <string name="NbPlayed">Number of games played:</string>
+    <string name="TimePlayed">Time played:</string>
 </resources>

@@ -17,12 +17,12 @@
     <string name="step2">Déplacer le vaisseau dans le carré de droite.</string>
     <string name="step3">Aller sur le carré et détruisez l\'ennemi.</string>
     <string name="step4">Éliminer l\'adversaire en se plaçant dessous.</string>
-    <string name="score" translatable="false">Score :</string>
+    <string name="score">Score:</string>
     <string name="CategScore">Scores</string>
-    <string name="ScoreMax">Score Max: 0</string>
-    <string name="ScoreMoy">Score Moyen: 0</string>
-    <string name="LastScore">Dernier Score: 0</string>
+    <string name="ScoreMax">Score Max:</string>
+    <string name="ScoreMoy">Score Moyen:</string>
+    <string name="LastScore">Dernier Score:</string>
     <string name="CategParties">Parties</string>
-    <string name="NbPlayed">Nombre de parties jouer: 0</string>
-    <string name="TimePlayed">Temps de jeu: 0,0 h</string>
+    <string name="NbPlayed">Nombre de parties jouer:</string>
+    <string name="TimePlayed">Temps de jeu:</string>
 </resources>

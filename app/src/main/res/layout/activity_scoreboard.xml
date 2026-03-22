@@ -67,6 +67,7 @@
                       android:layout_marginTop="10dp"
                       android:background="@color/ButtonBackground"
                       android:id="@+id/txtScoreMax"
+                      android:textSize="@dimen/"
             />
 
             <TextView android:layout_width="match_parent"

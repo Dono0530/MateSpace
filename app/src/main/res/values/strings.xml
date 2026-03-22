@@ -23,6 +23,6 @@
     <string name="ScoreMoy">Score Moyen:</string>
     <string name="LastScore">Dernier Score:</string>
     <string name="CategParties">Parties</string>
-    <string name="NbPlayed">Nombre de parties jouer:</string>
+    <string name="NbPlayed">Nombre de parties jouées:</string>
     <string name="TimePlayed">Temps de jeu:</string>
 </resources>

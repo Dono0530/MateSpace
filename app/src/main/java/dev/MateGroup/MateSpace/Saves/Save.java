@@ -32,7 +32,7 @@ public final class Save
 	public static void saveScore(Context context, int score)
 	{
 		Editor        editor    = Save.getSharedPreferences( context ).edit();
-		List<Integer> lstScores = new ArrayList<Integer>(Save.loadScores( context));
+		List<Integer> lstScores = new ArrayList<>(Save.loadScores( context));
 		StringBuilder strScores = new StringBuilder();
 
 
@@ -59,7 +59,7 @@ public final class Save
 	{
 		String            savedString = Save.getSharedPreferences( context ).getString( "lstScores", "" );
 		StringTokenizer   st          = new StringTokenizer( savedString, "," );
-		List<Integer>     lstScores   = new ArrayList<Integer>();
+		List<Integer>     lstScores   = new ArrayList<>();
 
 
 		while ( st.hasMoreTokens() )

@@ -19,10 +19,10 @@
     <string name="step4">Éliminer l\'adversaire en se plaçant dessous.</string>
     <string name="score">Score:</string>
     <string name="CategScore">Scores</string>
-    <string name="ScoreMax">Score Max:</string>
-    <string name="ScoreMoy">Score Moyen:</string>
-    <string name="LastScore">Dernier Score:</string>
+    <string name="ScoreMax">Score Maximal :</string>
+    <string name="ScoreMoy">Score Moyen :</string>
+    <string name="LastScore">Dernier Score :</string>
     <string name="CategParties">Parties</string>
-    <string name="NbPlayed">Nombre de parties jouées:</string>
-    <string name="TimePlayed">Temps de jeu:</string>
+    <string name="NbPlayed">Nombre de parties jouées :</string>
+    <string name="TimePlayed">Temps de jeu :</string>
 </resources>

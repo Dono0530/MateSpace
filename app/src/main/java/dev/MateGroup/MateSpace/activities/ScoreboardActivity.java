@@ -1,14 +1,9 @@
 package dev.MateGroup.MateSpace.activities;
 
 import android.os.Bundle;
-
 import android.widget.Button;
 import android.widget.TextView;
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import dev.MateGroup.MateSpace.R;
 import dev.MateGroup.MateSpace.Saves.Save;
 
@@ -40,11 +35,11 @@ public class ScoreboardActivity extends AppCompatActivity
 		Button btnRetour = findViewById( R.id.btnRetour );
 		btnRetour.setOnClickListener( v -> this.finish() );
 
-		txtScoreMax.setText ( this.getString( R.string.ScoreMax  ) + " " +  Save.loadScoreMax( this ) );
-		txtScoreMoy.setText ( this.getString( R.string.ScoreMoy  ) + " " + Save.loadScoreMoy( this ) );
-		txtLastScore.setText( this.getString( R.string.LastScore ) + " " + Save.loadScore   ( this ) );
+		txtScoreMax.setText ( this.getString( R.string.ScoreMax  ) + " " + Save.loadScoreMax ( this ) );
+		txtScoreMoy.setText ( this.getString( R.string.ScoreMoy  ) + " " + Save.loadScoreMoy ( this ) );
+		txtLastScore.setText( this.getString( R.string.LastScore ) + " " + Save.loadScore    ( this ) );
 
-		txtNbPlayed.setText ( this.getString( R.string.NbPlayed  ) + " " + Save.loadNbGames ( this ) );
+		txtNbPlayed.setText ( this.getString( R.string.NbPlayed  ) + " " + Save.loadNbGames  ( this ) );
 
 		int TempsJeux = Save.loadTimePlayed(this);
 

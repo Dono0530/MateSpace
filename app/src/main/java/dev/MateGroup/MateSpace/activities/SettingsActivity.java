@@ -34,14 +34,8 @@ public class SettingsActivity extends AppCompatActivity
 		this.txtViewFPSMax = findViewById( R.id.FPSMax     );
 		this.btnRetour     = findViewById( R.id.btnRetour  );
 
-		if (! Settings.getUtiliserGyro() )
-		{
-			this.radioMouv1.setChecked( true );
-		}
-		else
-		{
-			this.radioMouv2.setChecked( true );
-		}
+		if (! Settings.getUtiliserGyro() ) { this.radioMouv1.setChecked( true ); }
+		else                               { this.radioMouv2.setChecked( true ); }
 
 
 		this.seekBarFPS.setProgress( Settings.getFPS()  );

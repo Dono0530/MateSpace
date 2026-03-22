@@ -149,41 +149,41 @@ public class TurorialController extends BaseController
 		this.getLstProjectiles().clear();
 
 		super.getLstEnemies().add( new Enemy(30, 15, 400f, super.getScreenWidth() / 2 ) );
-		this.waitAndSkeepStep( 2500 );
+		this.waitAndSkeepStep( 3000 );
 	}
 
 	private void showStep6()
 	{
 		super.getLstEnemies().clear();
 		super.getLstEnemies().add( new Enemy(40, 20, 400f, super.getScreenWidth() / 2, 60, EnemyType.ASTEROIDE  , Color.MAGENTA));
-		this.waitAndSkeepStep( 2500 );
+		this.waitAndSkeepStep( 3000 );
 	}
 
 	private void showStep7()
 	{
 		super.getLstEnemies().clear();
 		super.getLstEnemies().add( new Enemy(45, 40, 400f, super.getScreenWidth() / 2, 70, EnemyType.SPACESHIP_1, Color.GRAY ) );
-		this.waitAndSkeepStep( 2500 );
+		this.waitAndSkeepStep( 3000 );
 	}
 
 	private void showStep8()
 	{
 		super.getLstEnemies().clear();
 		super.getLstEnemies().add( new Enemy(50, 50, 400f, super.getScreenWidth() / 2, 90, EnemyType.SPACESHIP_1, Color.LTGRAY ) );
-		this.waitAndSkeepStep( 2500 );
+		this.waitAndSkeepStep( 3000 );
 	}
 
 	private void showStep9()
 	{
 		super.getLstEnemies().clear();
 		super.getLstEnemies().add( new Enemy(60, 60, 400f, super.getScreenWidth() / 2, 110, EnemyType.SPACESHIP_1, Color.DKGRAY ) );
-		this.waitAndSkeepStep( 2500 );
+		this.waitAndSkeepStep( 3000 );
 	}
 
 	private void showStep10()
 	{
 		super.getLstEnemies().clear();
-		this.waitAndSkeepStep( 2500 );
+		this.waitAndSkeepStep( 3000 );
 
 		TutorialActivity act = (TutorialActivity) super.getContext();
 		act.stopTuto();

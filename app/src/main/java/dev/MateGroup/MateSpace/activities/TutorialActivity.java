@@ -15,12 +15,12 @@ import dev.MateGroup.MateSpace.interfaces.IGameActivity;
 public class TutorialActivity extends AppCompatActivity implements IGameActivity
 {
 	/*╔════════════════════════╗*/
-	/*║   Run : Thread         ║*/
+	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
 	private TurorialController tutoController;
 
 	/*╔════════════════════════╗*/
-	/*║   Run : Thread         ║*/
+	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
 	@Override
 	protected void onCreate(Bundle savedInstanceState)
@@ -37,7 +37,7 @@ public class TutorialActivity extends AppCompatActivity implements IGameActivity
 	protected void onResume()
 	{
 		super.onResume();
-		activerFullscreen();
+		this.activerFullscreen();
 		this.tutoController.getView().getInputManager().activerGyro();
 	}
 
@@ -56,7 +56,7 @@ public class TutorialActivity extends AppCompatActivity implements IGameActivity
 		if ( this.tutoController != null ) { this.tutoController.getView().invalidate(); }
 	}
 
-	private void activerFullscreen()
+		private void activerFullscreen()
 	{
 		if ( Build.VERSION.SDK_INT >= Build.VERSION_CODES.R )
 		{
@@ -81,6 +81,10 @@ public class TutorialActivity extends AppCompatActivity implements IGameActivity
 			);
 		}
 	}
+
+	/*╔════════════════════════╗*/
+	/*║   STOP ACTIVITY        ║*/
+	/*╚════════════════════════╝*/
 	@Override
 	public void stopActivity()
 	{
@@ -91,6 +95,11 @@ public class TutorialActivity extends AppCompatActivity implements IGameActivity
 			this.tutoController.getView().invalidate();
 		}
 
+		this.getWindow().getDecorView().postDelayed( () -> super.finish(), 2000 );
+	}
+
+	public void stopTuto()
+	{
 		this.getWindow().getDecorView().postDelayed( () -> super.finish(), 2000 );
 	}
 

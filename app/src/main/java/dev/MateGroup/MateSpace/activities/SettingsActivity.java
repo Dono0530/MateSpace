@@ -12,15 +12,15 @@ import dev.MateGroup.MateSpace.settings.Settings;
 
 public class SettingsActivity extends AppCompatActivity
 {
-
+	/*╔════════════════════════╗*/
+	/*║   Attributs            ║*/
+	/*╚════════════════════════╝*/
 	private RadioButton radioMouv1;
 	private RadioButton radioMouv2;
+	private SeekBar     seekBarFPS;
+	private TextView    txtViewFPSMax;
+	private Button      btnRetour;
 
-	private SeekBar seekBarFPS;
-
-	private TextView txtViewFPSMax;
-
-	private Button btnRetour;
 
 	@Override
 	protected void onCreate( Bundle savedInstanceState )
@@ -46,7 +46,8 @@ public class SettingsActivity extends AppCompatActivity
 		this.radioMouv2.setOnClickListener( v -> Save.saveGyro( this, true ) );
 		this.btnRetour .setOnClickListener( v -> this.finish() );
 
-		this.seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener() {
+		this.seekBarFPS.setOnSeekBarChangeListener( new SeekBar.OnSeekBarChangeListener()
+		{
 			@Override
 			public void onProgressChanged( SeekBar seekBar, int progress, boolean fromUser )
 			{

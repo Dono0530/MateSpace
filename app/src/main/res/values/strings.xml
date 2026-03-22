@@ -17,12 +17,18 @@
     <string name="step2">Déplacer le vaisseau dans le carré de droite.</string>
     <string name="step3">Aller sur le carré et détruisez l\'ennemi.</string>
     <string name="step4">Éliminer l\'adversaire en se plaçant dessous.</string>
-    <string name="score">Score:</string>
+	<string name="step5">Ennemie -> Astéroïde_1(15 PV et 15 de score)</string>
+	<string name="step6">Ennemie -> Astéroïde_2(40 PV et 25 de score)</string>
+	<string name="step7">Ennemie -> Vaisseau_1(45 PV et 40 de score)</string>
+	<string name="step8">Ennemie -> Vaisseau_2(50 PV et 50 de score)</string>
+	<string name="step9">Ennemie -> Vaisseau_3(60 PV et 60 de score)</string>
+	<string name="step10">Tutoriel complété, à vous de jouer !</string>
+    <string name="score" translatable="false">Score :</string>
     <string name="CategScore">Scores</string>
-    <string name="ScoreMax">Score Maximal :</string>
-    <string name="ScoreMoy">Score Moyen :</string>
-    <string name="LastScore">Dernier Score :</string>
+    <string name="ScoreMax">Score Max: 0</string>
+    <string name="ScoreMoy">Score Moyen: 0</string>
+    <string name="LastScore">Dernier Score: 0</string>
     <string name="CategParties">Parties</string>
-    <string name="NbPlayed">Nombre de parties jouées :</string>
-    <string name="TimePlayed">Temps de jeu :</string>
+    <string name="NbPlayed">Nombre de parties jouer: 0</string>
+    <string name="TimePlayed">Temps de jeu: 0,0 h</string>
 </resources>

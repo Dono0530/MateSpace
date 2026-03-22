@@ -105,11 +105,12 @@ public class Model
 		float randomX    = minX + (float) (Math.random() * (maxX - minX));
 
 		if      ( this.score < 150 ) this.lstEnemies.add( new Enemy(30, 15, -100f, randomX) );
-		else if ( spawnEnemy > 90f ) this.lstEnemies.add( new Enemy(60, 60, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.DKGRAY ) );
-		else if ( spawnEnemy > 80f ) this.lstEnemies.add( new Enemy(50, 50, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.LTGRAY ) );
-		else if ( spawnEnemy > 70f ) this.lstEnemies.add( new Enemy(45, 40, randomX, -100f, 50, EnemyType.SPACESHIP_1, Color.GRAY   ) );
-		else                         this.lstEnemies.add( new Enemy(40, 20, randomX, -100f, 50, EnemyType.ASTEROIDE  , Color.MAGENTA) );
+		else if ( spawnEnemy > 90f ) this.lstEnemies.add( new Enemy(60, 60, -100f, randomX,  60, EnemyType.SPACESHIP_1, Color.DKGRAY ) );
+		else if ( spawnEnemy > 80f ) this.lstEnemies.add( new Enemy(50, 50, -100f, randomX,  70, EnemyType.SPACESHIP_1, Color.LTGRAY ) );
+		else if ( spawnEnemy > 70f ) this.lstEnemies.add( new Enemy(45, 40, -100f, randomX,  90, EnemyType.SPACESHIP_1, Color.GRAY   ) );
+		else                         this.lstEnemies.add( new Enemy(40, 20, -100f, randomX, 110, EnemyType.ASTEROIDE  , Color.MAGENTA) );
 	}
+
 	public void bougerSpaceship( float x, float y )
 	{
 		this.spaceship.setPosX(x);

@@ -45,7 +45,7 @@ public class BaseController implements IControllerForThread, IControllerForView,
 		this.THREAD_ENEMIES    = new ThreadEnemies   ( this );
 		this.THREAD_MOUVEMENT  = new ThreadMouvement ( this );
 
-		this.estGameOver      = false;
+		this.estGameOver       = false;
 
 		this.THREAD_GAME.start();
 	}

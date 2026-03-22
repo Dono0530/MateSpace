@@ -16,14 +16,14 @@ import dev.MateGroup.MateSpace.interfaces.IGameActivity;
 public class GameActivity extends AppCompatActivity implements IGameActivity
 {
 	/*╔════════════════════════╗*/
-	/*║   Run : Thread         ║*/
+	/*║   Attributs            ║*/
 	/*╚════════════════════════╝*/
 	private long           debut;
 
 	private GameController gameController;
 
 	/*╔════════════════════════╗*/
-	/*║   Run : Thread         ║*/
+	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
 	@Override
 	protected void onCreate(Bundle savedInstanceState)
@@ -37,7 +37,7 @@ public class GameActivity extends AppCompatActivity implements IGameActivity
 	}
 
 	/*╔════════════════════════╗*/
-	/*║   Run : Thread         ║*/
+	/*║   Override             ║*/
 	/*╚════════════════════════╝*/
 	@Override
 	protected void onResume()

@@ -17,7 +17,7 @@ public class Enemy extends Entity
 	/*╔════════════════════════╗*/
 	/*║   Constructeur         ║*/
 	/*╚════════════════════════╝*/
-	public Enemy( int pv, int score, float posX, float posY, float size, EnemyType enemyType, int color )
+	public Enemy( int pv, int score, float posY,  float posX, float size, EnemyType enemyType, int color )
 	{
 		super(posX, posY, size, color);
 		this.pv        = pv;
@@ -27,7 +27,7 @@ public class Enemy extends Entity
 
 	public Enemy( int pv, int score, float posY, float posX )
 	{
-		this( pv, score, posX, posY, 50f, EnemyType.ASTEROIDE, Color.RED );
+		this( pv, score, posY, posX, 50f, EnemyType.ASTEROIDE, Color.RED );
 	}
 
 	/*╔════════════════════════╗*/

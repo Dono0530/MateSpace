@@ -79,8 +79,8 @@ public class View extends android.view.View
 			if ( ! tutoCtrl.getSquareToDraw().isEmpty() )
 			{
 				this.draw.drawSquare ( tutoCtrl.getSquareToDraw(), canvas );
-				this.draw.drawMessage( tutoCtrl.getCurrentStep (), canvas );
 			}
+			this.draw.drawMessage( tutoCtrl.getCurrentStep (), canvas );
 		}
 
 		this.draw.drawProjectiles( canvas );

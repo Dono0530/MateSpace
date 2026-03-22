@@ -18,7 +18,7 @@ public class Draw
 {
 	/*╔════════════════════════╗*/
 	/*║       Attributs        ║*/
-	/*╚════════════════════════╝*///E
+	/*╚════════════════════════╝*/
 	private IControllerForView ctrl;
 	private Paint              paint;
 	private boolean            scoreSauvegarde;
@@ -114,10 +114,16 @@ public class Draw
 		String message;
 		switch (currentStep)
 		{
-			case 1 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step1); break;}
-			case 2 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step2); break;}
-			case 3 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step3); break;}
-			case 4 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step4); break;}
+			case  1 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step1 ); break;}
+			case  2 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step2 ); break;}
+			case  3 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step3 ); break;}
+			case  4 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step4 ); break;}
+			case  5 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step5 ); break;}
+			case  6 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step6 ); break;}
+			case  7 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step7 ); break;}
+			case  8 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step8 ); break;}
+			case  9 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step9 ); break;}
+			case 10 : {message = this.ctrl.getContext().getString(dev.MateGroup.MateSpace.R.string.step10); break;}
 			default : { return; }
 		}
 

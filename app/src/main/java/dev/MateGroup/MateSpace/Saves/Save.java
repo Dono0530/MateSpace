@@ -8,6 +8,7 @@ import dev.MateGroup.MateSpace.settings.Settings;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.StringTokenizer;
 
 import static android.content.Context.MODE_PRIVATE;
@@ -143,6 +144,20 @@ public final class Save
 	public static void loadGyro( Context context )
 	{
 		Settings.setUtiliserGyro( Save.getSharedPreferences( context ).getBoolean("Gyro", false));
+	}
+
+	/*╔════════════════════════╗*/
+	/*║      Gestion Lang      ║*/
+	/*╚════════════════════════╝*/
+	public static void saveLang( Context context, String lang )
+	{
+		Editor editor = Save.getSharedPreferences( context ).edit();
+		editor.putString("Lang", lang).apply();
+	}
+
+	public static String loadLang( Context context )
+	{
+		return Save.getSharedPreferences( context ).getString( "Lang", Locale.getDefault().getLanguage() );
 	}
 
 	/*╔════════════════════════╗*/

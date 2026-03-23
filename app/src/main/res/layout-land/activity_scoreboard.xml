@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/MainBackground"
+        android:padding="16dp">
+
+    <!-- En-tête : Titre -->
+    <LinearLayout
+            android:id="@+id/headerContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_linear_layout"
+            android:paddingHorizontal="30dp"
+            android:paddingVertical="10dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btnScoreBoard"
+                android:textColor="@color/AppName"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+    </LinearLayout>
+
+    <!-- Bloc Gauche : Scores -->
+    <LinearLayout
+            android:id="@+id/blockScores"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_linear_layout"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="15dp"
+            android:layout_marginEnd="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/headerContainer"
+            app:layout_constraintBottom_toTopOf="@+id/footerContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/blockParties"
+            app:layout_constraintVertical_bias="0.5">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/CategScore"
+                android:textColor="@color/AppName"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
+
+        <TextView
+                android:id="@+id/txtScoreMax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ScoreMax"
+                android:textColor="@color/btnText"
+                android:gravity="center"
+                android:background="@color/ButtonBackground"
+                android:textSize="18sp"
+                android:layout_marginBottom="8dp"/>
+
+        <TextView
+                android:id="@+id/txtScoreMoy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ScoreMoy"
+                android:textColor="@color/btnText"
+                android:gravity="center"
+                android:background="@color/ButtonBackground"
+                android:textSize="18sp"
+                android:layout_marginBottom="8dp"/>
+
+        <TextView
+                android:id="@+id/txtLastScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/LastScore"
+                android:textColor="@color/btnText"
+                android:gravity="center"
+                android:background="@color/ButtonBackground"
+                android:textSize="18sp"/>
+    </LinearLayout>
+
+    <!-- Bloc Droit : Parties Jouées -->
+    <LinearLayout
+            android:id="@+id/blockParties"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_linear_layout"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="15dp"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/blockScores"
+            app:layout_constraintBottom_toBottomOf="@+id/blockScores"
+            app:layout_constraintStart_toEndOf="@+id/blockScores"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/CategParties"
+                android:textColor="@color/AppName"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
+
+        <TextView
+                android:id="@+id/txtNbPlayed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/NbPlayed"
+                android:textColor="@color/btnText"
+                android:gravity="center"
+                android:background="@color/ButtonBackground"
+                android:textSize="18sp"
+                android:layout_marginBottom="8dp"/>
+
+        <TextView
+                android:id="@+id/txtTimePlayed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/TimePlayed"
+                android:textColor="@color/btnText"
+                android:gravity="center"
+                android:background="@color/ButtonBackground"
+                android:textSize="18sp"/>
+    </LinearLayout>
+
+    <!-- Pied de page : Bouton Retour -->
+    <LinearLayout
+            android:id="@+id/footerContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_linear_layout"
+            android:padding="5dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+                android:id="@+id/btnRetour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btnRetour"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/btnText"
+                android:shadowColor="@color/AppName"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="8"
+                android:backgroundTint="@color/button_background_tint"
+                android:elevation="6dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

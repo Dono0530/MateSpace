@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">MateSpace</string>
+    <string name="btnPlay">新游戏</string>
+    <string name="btnTuto">教程</string>
+    <string name="btnScoreBoard">统计</string>
+    <string name="btnSettings">设置</string>
+    <string name="CategMouvements">移动</string>
+    <string name="RadioMouv1">手动</string>
+    <string name="RadioMouv2">向量</string>
+    <string name="CategFPS">最大 FPS : %1$d</string>
+    <string name="CategLang">语言</string>
+    <string name="soon">即将推出…</string>
+    <string name="btnRetour">主菜单</string>
+    <string name="btnExit">退出</string>
+    <string name="gameOver">失败</string>
+    <string name="step1">在左边的方形中移动飞船。</string>
+    <string name="step2">在右边的方形中移动飞船。</string>
+    <string name="step3">前往方形并消灭敌人。</string>
+    <string name="step4">通过站在敌人下方来消灭对手。</string>
+    <string name="step5">"敌人 -> 小行星 1 \n(15 生命值和 15 分)"</string>
+    <string name="step6">"敌人 -> 小行星 2 \n(40 生命值和 25 分)"</string>
+    <string name="step7">"敌人 -> 飞船 1  \n(45 生命值和 40 分)"</string>
+    <string name="step8">"敌人 -> 飞船 2  \n(50 生命值和 50 分)"</string>
+    <string name="step9">"敌人 -> 飞船 3 \n(60 生命值和 60 分)"</string>
+    <string name="step10">教程完成，现在轮到你了！</string>
+    <string name="score">分数 :</string>
+    <string name="CategScore">分数</string>
+    <string name="ScoreMax">最高分 :</string>
+    <string name="ScoreMoy">平均分 :</string>
+    <string name="LastScore">最后分数 :</string>
+    <string name="CategParties">游戏</string>
+    <string name="NbPlayed">游玩游戏次数 :</string>
+    <string name="TimePlayed">游戏时间 :</string>
+</resources>

@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">MateSpace</string>
+    <string name="btnPlay">Nuova Partita</string>
+    <string name="btnTuto">Tutorial</string>
+    <string name="btnScoreBoard">Statistiche</string>
+    <string name="btnSettings">Impostazioni</string>
+    <string name="CategMouvements">Movimenti</string>
+    <string name="RadioMouv1">Manuale</string>
+    <string name="RadioMouv2">Vettore</string>
+    <string name="CategFPS">FPS Max : %1$d</string>
+    <string name="CategLang">Lingue</string>
+    <string name="soon">prossimamente…</string>
+    <string name="btnRetour">Menu Principale</string>
+    <string name="btnExit">Esci</string>
+    <string name="gameOver">Sconfitto</string>
+    <string name="step1">Sposta la navicella nel quadrato a sinistra.</string>
+    <string name="step2">Sposta la navicella nel quadrato a destra.</string>
+    <string name="step3">Vai al quadrato e distruggi il nemico.</string>
+    <string name="step4">Elimina l\'avversario posizionandoti sotto di esso.</string>
+    <string name="step5">"Nemico -> Asteroide 1 \n(15 PV e 15 di punteggio)"</string>
+    <string name="step6">"Nemico -> Asteroide 2 \n(40 PV e 25 di punteggio)"</string>
+    <string name="step7">"Nemico -> Navicella 1  \n(45 PV e 40 di punteggio)"</string>
+    <string name="step8">"Nemico -> Navicella 2  \n(50 PV e 50 di punteggio)"</string>
+    <string name="step9">"Nemico -> Navicella 3 \n(60 PV e 60 di punteggio)"</string>
+    <string name="step10">Tutorial completato, ora tocca a te!</string>
+    <string name="score">Punteggio :</string>
+    <string name="CategScore">Punteggi</string>
+    <string name="ScoreMax">Punteggio Massimo :</string>
+    <string name="ScoreMoy">Punteggio Medio :</string>
+    <string name="LastScore">Ultimo Punteggio :</string>
+    <string name="CategParties">Partite</string>
+    <string name="NbPlayed">Numero di partite giocate :</string>
+    <string name="TimePlayed">Tempo di gioco :</string>
+</resources>

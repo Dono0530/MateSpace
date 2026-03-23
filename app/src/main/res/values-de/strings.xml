@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">MateSpace</string>
+    <string name="btnPlay">Neues Spiel</string>
+    <string name="btnTuto">Anleitung</string>
+    <string name="btnScoreBoard">Statistiken</string>
+    <string name="btnSettings">Einstellungen</string>
+    <string name="CategMouvements">Bewegungen</string>
+    <string name="RadioMouv1">Manuell</string>
+    <string name="RadioMouv2">Vektor</string>
+    <string name="CategFPS">Max. FPS : %1$d</string>
+    <string name="CategLang">Sprachen</string>
+    <string name="soon">demnächst…</string>
+    <string name="btnRetour">Hauptmenü</string>
+    <string name="btnExit">Beenden</string>
+    <string name="gameOver">Verloren</string>
+    <string name="step1">Bewege das Raumschiff in das linke Quadrat.</string>
+    <string name="step2">Bewege das Raumschiff in das rechte Quadrat.</string>
+    <string name="step3">Gehe zum Quadrat und zerstöre den Feind.</string>
+    <string name="step4">Besiege den Gegner, indem du dich unter ihn stellst.</string>
+    <string name="step5">"Feind -> Asteroid 1 \n(15 HP und 15 Punkte)"</string>
+    <string name="step6">"Feind -> Asteroid 2 \n(40 HP und 25 Punkte)"</string>
+    <string name="step7">"Feind -> Raumschiff 1  \n(45 HP und 40 Punkte)"</string>
+    <string name="step8">"Feind -> Raumschiff 2  \n(50 HP und 50 Punkte)"</string>
+    <string name="step9">"Feind -> Raumschiff 3 \n(60 HP und 60 Punkte)"</string>
+    <string name="step10">Anleitung abgeschlossen, jetzt bist du an der Reihe!</string>
+    <string name="score">Punktzahl :</string>
+    <string name="CategScore">Punktzahlen</string>
+    <string name="ScoreMax">Höchstpunktzahl :</string>
+    <string name="ScoreMoy">Durchschnittliche Punktzahl :</string>
+    <string name="LastScore">Letzte Punktzahl :</string>
+    <string name="CategParties">Spiele</string>
+    <string name="NbPlayed">Anzahl der gespielten Spiele :</string>
+    <string name="TimePlayed">Spielzeit :</string>
+</resources>

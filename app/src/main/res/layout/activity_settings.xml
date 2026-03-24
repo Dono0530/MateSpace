@@ -190,7 +190,9 @@
                     android:layout_height="wrap_content"
                     android:entries="@array/available_languages"
                     android:background="@drawable/spinner_background"
-                    android:padding="8dp" />
+                    android:padding="8dp"
+                    android:theme="@style/SpinnerTheme"
+                    />
 
 
         </LinearLayout>

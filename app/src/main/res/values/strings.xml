@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MateSpace</string>
+    <string name="app_name" translatable="false">Hermilly Joshua</string>
     <string name="btnPlay">Nouvelle Partie</string>
     <string name="btnTuto">Tutoriel</string>
     <string name="btnScoreBoard">Statistiques</string>

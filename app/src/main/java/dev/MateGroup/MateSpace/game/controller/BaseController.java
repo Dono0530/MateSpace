@@ -2,7 +2,6 @@ package dev.MateGroup.MateSpace.game.controller;
 
 import android.content.Context;
 
-import java.util.Collections;
 import java.util.List;
 
 import dev.MateGroup.MateSpace.game.model.Model;
@@ -96,7 +95,7 @@ public class BaseController implements IControllerForThread, IControllerForView,
 	@Override public void             bougerSpaceship   ( float posX , float posY  ) { this.MODEL.bougerSpaceship(posX, posY); }
 
 	/*╔════════════════════════╗*/
-	/*║  Interface  : IView    ║*/
+	/*║  Interface  : IInput   ║*/
 	/*╚════════════════════════╝*/
 	@Override public float   getSpaceshipX () { return this.MODEL.getSpaceship().getPosX(); }
 	@Override public float   getSpaceshipY () { return this.MODEL.getSpaceship().getPosY(); }

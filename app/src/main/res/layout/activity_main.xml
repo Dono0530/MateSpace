@@ -5,10 +5,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:paddingTop="?attr/actionBarSize"
-
         android:background="@color/MainBackground">
 
-    <!-- Nom app  -->
     <LinearLayout
             android:background="@drawable/border_linear_layout"
             android:layout_width="match_parent"

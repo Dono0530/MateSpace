@@ -9,7 +9,6 @@
         android:padding="10dp"
         android:weightSum="3">
 
-    <!-- Partie Gauche : Titre et Bouton Retour -->
     <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -17,7 +16,6 @@
             android:orientation="vertical"
             android:padding="10dp">
 
-        <!-- Titre -->
         <LinearLayout
                 android:background="@drawable/border_linear_layout"
                 android:layout_width="match_parent"
@@ -37,13 +35,11 @@
                     android:gravity="center"/>
         </LinearLayout>
 
-        <!-- Espace flexible pour pousser le bouton vers le bas -->
         <View
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"/>
 
-        <!-- Bouton Retour -->
         <Button
                 android:id="@+id/btnRetour"
                 android:layout_width="match_parent"
@@ -61,7 +57,6 @@
 
     </LinearLayout>
 
-    <!-- Partie Droite : Options défilantes -->
     <ScrollView
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -75,7 +70,6 @@
                 android:orientation="vertical"
                 android:padding="5dp">
 
-            <!-- Conteneur principal des réglages -->
             <LinearLayout
                     android:background="@drawable/border_linear_layout"
                     android:layout_width="match_parent"
@@ -84,7 +78,6 @@
                     android:gravity="center"
                     android:padding="15dp">
 
-                <!-- Mouvements -->
                 <LinearLayout
                         android:background="@drawable/border_linear_layout"
                         android:layout_width="match_parent"
@@ -135,7 +128,6 @@
                     </RadioGroup>
                 </LinearLayout>
 
-                <!-- FPS -->
                 <LinearLayout
                         android:background="@drawable/border_linear_layout"
                         android:layout_width="match_parent"
@@ -209,7 +201,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Thème -->
                 <LinearLayout
                         android:background="@drawable/border_linear_layout"
                         android:layout_width="match_parent"

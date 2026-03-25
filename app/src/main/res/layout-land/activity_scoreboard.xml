@@ -2,14 +2,13 @@
 <androidx.constraintlayout.widget.ConstraintLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/bottom_sheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/MainBackground"
         android:padding="16dp">
 
-    <!-- En-tête : Titre -->
+
     <LinearLayout
             android:id="@+id/headerContainer"
             android:layout_width="wrap_content"
@@ -31,7 +30,6 @@
                 android:gravity="center"/>
     </LinearLayout>
 
-    <!-- Bloc Gauche : Scores -->
     <LinearLayout
             android:id="@+id/blockScores"
             android:layout_width="0dp"
@@ -89,7 +87,6 @@
                 android:textSize="18sp"/>
     </LinearLayout>
 
-    <!-- Bloc Droit : Parties Jouées -->
     <LinearLayout
             android:id="@+id/blockParties"
             android:layout_width="0dp"
@@ -135,7 +132,6 @@
                 android:textSize="18sp"/>
     </LinearLayout>
 
-    <!-- Pied de page : Bouton Retour -->
     <LinearLayout
             android:id="@+id/footerContainer"
             android:layout_width="wrap_content"

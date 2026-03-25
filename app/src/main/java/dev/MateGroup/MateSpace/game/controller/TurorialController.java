@@ -5,9 +5,6 @@ import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.Region;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import dev.MateGroup.MateSpace.activities.TutorialActivity;
 import dev.MateGroup.MateSpace.game.model.entity.enemy.Enemy;
 import dev.MateGroup.MateSpace.game.model.entity.enemy.EnemyType;

@@ -2,7 +2,6 @@ package dev.MateGroup.MateSpace.game.controller;
 
 import android.content.Context;
 
-import java.util.Collections;
 import java.util.List;
 
 import dev.MateGroup.MateSpace.game.model.Model;
